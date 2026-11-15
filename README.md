@@ -21,7 +21,7 @@ This board has its own matrix wiring, split transport, displays, and encoder
 support. The upstream `crkbd/r2g` and `mechboards/crkbd/pro` targets describe
 different hardware.
 
-Builds use upstream QMK **0.34.7**, pinned to an exact commit in
+Builds use upstream QMK **0.34.8**, pinned to an exact commit in
 [`qmk.mk`](qmk.mk). The board support is [vendored locally](vendor/mechboards/README.md)
 because upstream QMK does not include this R2G revision. The display uses
 [Pixelify Sans](vendor/pixelify-sans/README.md), an OFL-licensed pixel font.
