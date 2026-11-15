@@ -30,8 +30,9 @@ def source_only(member):
 # An explicit list keeps local credentials and workspace metadata out of releases.
 with tarfile.open(output / "firmware-source.tar.gz", "w:gz") as archive:
     for name in (
-        "LICENSE", "LICENSES", "README.md", "Makefile", "qmk.mk", "qmk.json",
-        "flake.nix", "flake.lock", ".gitignore", ".github", "scripts", "keyboards", "vendor", "backups",
+        "LICENSE", "LICENSES", "README.md", "AGENTS.md", "Makefile", "qmk.mk", "qmk.json",
+        "flake.nix", "flake.lock", ".gitignore", ".github", "scripts", "keyboards", "vendor",
+        "backups/.gitkeep", "backups/README.md", "backups/corne.vil",
     ):
         archive.add(root / name, arcname=name, filter=source_only)
     archive.add(firmware, arcname="qmk_firmware", filter=source_only)

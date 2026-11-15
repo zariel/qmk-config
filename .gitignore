@@ -8,3 +8,9 @@
 /compile_commands.json
 /result
 /dist/
+
+# Device flash dumps and capture logs stay local; retain the layout reference.
+/backups/*
+!/backups/.gitkeep
+!/backups/README.md
+!/backups/corne.vil

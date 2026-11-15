@@ -5,6 +5,9 @@ Corne Pro R2G against upstream QMK. `make prepare` copies only the
 `mechboards/crkbd/r2g` subtree into QMK; it does not replace upstream's shared
 Mechboards files or firmware core.
 
+See the [physical board notes](../../keyboards/mechboards/crkbd/r2g/6col/README.md)
+for identification, connections, and links to firmware and backup procedures.
+
 ## Origin and license
 
 - Repository: <https://github.com/MechboardsLTD/vial-qmk>

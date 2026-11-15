@@ -13,20 +13,20 @@ instructions.
 
 | Keyboard | Controller | QMK target | Keymap |
 | --- | --- | --- | --- |
-| Mechboards Corne Pro R2G, 42 keys | RP2040 | `mechboards/crkbd/r2g/6col` | [`chris`](keyboards/mechboards/crkbd/r2g/6col/keymaps/chris/) |
+| [Mechboards Corne Pro R2G, 42 keys](keyboards/mechboards/crkbd/r2g/6col/README.md) | RP2040 | `mechboards/crkbd/r2g/6col` | [`chris`](keyboards/mechboards/crkbd/r2g/6col/keymaps/chris/README.md) |
 
-The connected keyboard identifies as USB `7171:0013`, and the Vial UID in
-[`backups/corne.vil`](backups/corne.vil) matches Mechboards' R2G definition.
-This board has its own matrix wiring, split transport, displays, and encoder
-support. The upstream `crkbd/r2g` and `mechboards/crkbd/pro` targets describe
-different hardware.
+- [Physical keyboard and observed identity](keyboards/mechboards/crkbd/r2g/6col/README.md)
+- [Keymap and layers](keyboards/mechboards/crkbd/r2g/6col/keymaps/chris/README.md)
+- [Bootloader and firmware installation](keyboards/mechboards/crkbd/r2g/6col/firmware.md)
+- [Backups and restoration](backups/README.md)
+- [Board support provenance](vendor/mechboards/README.md) and [display font](vendor/pixelify-sans/README.md)
 
-Builds use upstream QMK **0.34.8**, pinned to an exact commit in
-[`qmk.mk`](qmk.mk). The board support is [vendored locally](vendor/mechboards/README.md)
-because upstream QMK does not include this R2G revision. The display uses
-[Pixelify Sans](vendor/pixelify-sans/README.md), an OFL-licensed pixel font.
-The keymap builds without VIA or Vial: edit the source and rebuild to change
-the layout.
+Builds use upstream QMK **0.34.8**, pinned in [`qmk.mk`](qmk.mk), with vendored
+R2G hardware support. This build uses QMK's `QK_BOOT` and per-half Bootmagic
+for software bootloader access, without VIA or Vial. See the
+[firmware status](keyboards/mechboards/crkbd/r2g/6col/README.md#installed-firmware-and-repository-build)
+and [update procedure](keyboards/mechboards/crkbd/r2g/6col/firmware.md)
+before installing an image.
 
 QMK publishes version tags and merges breaking changes from `develop` into
 `master` on a roughly three-month cadence. Its default setup follows `master`;
@@ -90,81 +90,6 @@ qmk compile -kb mechboards/crkbd/r2g/6col -km chris -j 4
 ```
 
 QMK detects this userspace from `qmk.json` when you run commands here.
-
-## Flash the Corne
-
-Flash both halves with the same UF2 when installing this firmware. Handedness
-is detected by the board's hardware pin.
-
-1. Unplug USB before disconnecting the cable between the halves.
-2. Connect one half to USB while holding its silver boot button underneath the
-   PCB. It appears as an `RPI-RP2` drive.
-3. Copy `mechboards_crkbd_r2g_6col_chris.uf2` onto that drive. The half reboots.
-4. Repeat for the other half, then unplug USB, reconnect the halves, and plug
-   USB back in.
-5. Check keys on both halves, the NAV/SYM/FN layers, one-shot modifiers, RGB,
-   displays, and any fitted encoders.
-
-After `make prepare`, you can also set `QMK_HOME` as above, run
-`qmk flash -kb mechboards/crkbd/r2g/6col -km chris`, and put the connected half
-into bootloader mode when prompted.
-
-## Layout
-
-[`keymap.c`](keyboards/mechboards/crkbd/r2g/6col/keymaps/chris/keymap.c) is the
-editable layout, arranged in physical order: three rows across both halves,
-six thumbs, then the two encoder presses.
-
-The base layer keeps the dedicated Tab, one-shot Control, Pipe, Quote, and
-Escape bindings from [`backups/corne.vil`](backups/corne.vil). NAV remains a
-hold-only thumb key. The archive is an unmodified copy of `../corne.vil` and
-still needs to be checked against the live keyboard in Vial.
-
-The other layers incorporate the improvements from the TOTEM keymap in
-`../zmk-config`. The Corne retains all 42 keys and its RGB controls.
-
-| Layer | Access | Contents |
-| --- | --- | --- |
-| BASE | Default | QWERTY, one-shot Ctrl/Shift/GUI, six thumb keys |
-| NAV | Hold the left middle thumb | Numbers, one-shot modifiers, arrows, navigation, Caps Word, Alt shortcuts |
-| SYM | Hold the right middle thumb | Numbers, symbols, Shift/equals mod-tap |
-| FN | Hold NAV and SYM together, in either order | F1–F12, RGB, media, brightness, screenshots, bootloader, reset |
-
-NAV's left home row provides one-shot Control, Alt, GUI, and Shift on A, S, D,
-and F, followed by Caps Word on G. Arrows follow H/J/K/L ordering. The right
-outer thumb falls through to dedicated Backspace.
-
-On SYM, Grave is on G and Quote is on the Semicolon position. The left outer
-thumb falls through to one-shot GUI, keeping Command/Super shortcuts available.
-One-shot Shift remains on the outer-left bottom key, and Equal still acts as
-Shift while held.
-
-FN is active only while both NAV and SYM are held. Releasing either thumb
-returns to the remaining layer; releasing both returns to BASE. Its bindings
-are arranged in physical order below. `▽` is transparent, and `—` is disabled.
-
-```text
-RGB toggle   F1       F2       F3       F4       F5          F6       F7       F8       F9       F10       —
-RGB next    F11      F12      Hue+     Sat+     Val+        Prev     Vol-     Play     Vol+      Next      —
-Boot        Hue-     Sat-     Val-      —        —          Mute   Bright-  Bright+   Print    Mac Shot   Reset
-                              GUI      ▽      Space       Enter     ▽     Backspace
-```
-
-`Mac Shot` sends Command+Shift+4; `Print` sends Print Screen. The media and
-brightness bindings use standard HID consumer controls. Bootloader and reset
-occupy the guarded bottom outer positions. RGB controls use positions available
-on this wired board in place of TOTEM's Bluetooth profile and output controls.
-
-The encoder map preserves left volume and right previous/next track, with
-transparent bindings on the other layers. Encoder presses preserve `A` and `B`
-on every layer, as recorded in the export.
-
-Tap-hold timing remains 200 ms; one-shot modifiers expire after 5 seconds and
-lock after five taps. These values come from the Vial settings. The export's
-175 ms value is its disabled Auto Shift timeout, not the tap-hold term.
-
-The host's keyboard layout determines the characters produced by symbol
-keycodes.
 
 ## Add a keyboard or update dependencies
 
