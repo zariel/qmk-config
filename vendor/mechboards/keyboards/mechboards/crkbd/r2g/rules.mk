@@ -2,4 +2,4 @@
 QUANTUM_PAINTER_DRIVERS += st7789_spi
 QUANTUM_PAINTER_DRIVERS += surface
 
-SRC += keyboards/mechboards/crkbd/r2g/split_matrix_add_enc.c
+SRC += keyboards/mechboards/crkbd/r2g/matrix.c

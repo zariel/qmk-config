@@ -4,6 +4,8 @@ This directory contains the board support needed to build the 42-key RP2040
 Corne Pro R2G against upstream QMK. `make prepare` copies only the
 `mechboards/crkbd/r2g` subtree into QMK; it does not replace upstream's shared
 Mechboards files or firmware core.
+The R2G subtree in the build workspace is replaced during preparation so
+renamed or removed source files do not remain in corresponding-source archives.
 
 See the [physical board notes](../../keyboards/mechboards/crkbd/r2g/6col/README.md)
 for identification, connections, and links to firmware and backup procedures.
@@ -39,7 +41,12 @@ Adapted by Chris Bannister on 2026-11-10:
   `display_lcd.h` with Pixelify Sans. Font sources and notices live in
   [`../pixelify-sans/`](../pixelify-sans/).
 
-The electrical matrix, encoder switch scanning, split transport, pin mapping,
+The electrical matrix, split transport, pin mapping,
 handedness, RGB layout, and display wiring are retained from Mechboards.
 Updating QMK does not update this vendored port automatically. Check changes
 against the recorded source and review compatibility when updating either.
+
+The port targets the user's assembly without encoders. Encoder rotation and
+switch inputs are disabled, and `LAYOUT_split_3x6_3` contains only the 42 fitted
+keys. The matrix scanner is `matrix.c`; it retains the Mechboards row-selection
+and settling behavior without reading the encoder switch pin.

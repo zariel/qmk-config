@@ -20,6 +20,10 @@
 - Edit the [keymap](keyboards/mechboards/crkbd/r2g/6col/keymaps/chris/) in this
   repository. `qmk_firmware` is a dependency and build workspace, not the
   authoritative location for changes.
+- This Corne has 42 keys and no encoders. Keep the layout, diagrams, and input
+  scanning consistent with that assembly.
+- The host uses an English (UK) keyboard layout. Use QMK's UK keycode aliases
+  for layout-dependent symbols and keep rendered legends consistent with them.
 - Keep the QMK version and commit together in `qmk.mk`. Local and CI builds
   must use the same source pin and preparation steps.
 - Keep board adaptations in `vendor/mechboards/`, with provenance and licensing
@@ -33,8 +37,10 @@
   access instead of requiring Vial.
 - Replacement firmware must provide bootloader entry on each half independently.
   Use QMK's `QK_BOOT` for routine updates and per-half Bootmagic as a fallback.
-  Verify entry on each physical half after installation. Do not equate a
-  successful compile with working recovery on the device.
+  Verify entry on each physical half when establishing recovery behavior.
+  Repeat recovery tests only when that behavior changes, a failure raises
+  doubt, or the user requests them. Respect explicit limits on hardware tests.
+  Do not equate a successful compile with working recovery on the device.
 - Before overwriting either half, save and verify full flash backups of both
   halves. Match physical halves by their flash IDs; follow the
   [backup procedure](backups/README.md) and
@@ -58,8 +64,8 @@
   a USB serial string.
 - For firmware changes, use `make build` in the development shell and check
   the resulting target, version, and UF2 before installation. When installation
-  is requested, verify the flashed data, bootloader access, both halves, and relevant
-  keys and peripherals through actual device behavior.
+  is requested, verify the flashed data and changed behavior on both halves
+  through actual device use. Retest bootloader entry when recovery behavior changes.
 - For documentation and ignore changes, check relative links, ignore behavior,
   and source archive contents. Do not flash hardware or rebuild firmware just
   to validate prose.

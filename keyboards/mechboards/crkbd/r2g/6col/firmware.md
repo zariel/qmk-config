@@ -30,8 +30,8 @@ existing settings before using it for a backup. It runs early in QMK startup,
 but still depends on working firmware and key scanning. Physical BOOTSEL access
 or SWD is needed for recovery if the flashed firmware cannot reach this point.
 
-Both standalone Bootmagic paths were verified on the installed upstream QMK
-0.34.8 firmware on November 15, 2026. Each device's program was read back and
+Both standalone Bootmagic paths were verified on the initial upstream QMK
+0.34.8 installation on November 15, 2026. Each device's program was read back and
 verified against the selected UF2 after its Bootmagic test.
 
 ### Original Vial firmware
@@ -98,17 +98,19 @@ Upstream QMK uses the compiled source keymap; Vial is not enabled.
 
    These commands overwrite firmware. The filename identifies the build target;
    inspect the selected build and its bootloader configuration before running them.
-3. Check that the left half returns as a keyboard. With the left half alone,
-   reconnect USB while holding Q and confirm it returns to `RPI-RP2`. Verify
-   the image again with `picotool verify` through the Nix shell, then reboot.
-   Repeat installation for the right half using the same image, and test P
-   Bootmagic with the right half alone before returning it to application mode.
+3. Check that the left half returns as a keyboard. When establishing or changing
+   recovery behavior, reconnect that half alone while holding Q, confirm
+   `RPI-RP2`, verify the image with `picotool verify`, then reboot. Repeat
+   installation for the right half using the same image; its independent
+   Bootmagic key is P. For routine keymap updates with unchanged recovery
+   behavior, verify the writes and changed bindings without repeating previously
+   completed recovery tests.
 4. Disconnect the computer's USB cable, reconnect the inter-half link if needed,
    then reconnect USB to the computer.
 5. Check typing on both halves, the intended NAV/SYM/FN behavior, one-shot
-   modifiers, RGB, displays, and any fitted encoders. Exercise `QK_BOOT` from FN,
-   then return to application mode. Reconnect USB and confirm the intended
-   layout persists.
+   modifiers, RGB, and displays as relevant to the change. If bootloader entry
+   changed, exercise `QK_BOOT` from FN and return to application mode. Confirm
+   the intended layout persists across reconnection.
 
 Flash verification confirms the written image. It does not establish working
 split communication, key behavior, or a usable recovery path; check those on

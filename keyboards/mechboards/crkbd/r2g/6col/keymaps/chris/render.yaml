@@ -22,7 +22,12 @@ parse_config:
     OSM(MOD_LGUI): {t: GUI, h: one-shot}
     OSM(MOD_LSFT): {t: Shift, h: one-shot}
     LSFT_T(KC_EQL): {t: '=', h: Shift}
-    LSFT(KC_BSLS): '|'
+    UK_PIPE: '|'
+    UK_BSLS: '\'
+    UK_HASH: '#'
+    UK_AT: '@'
+    UK_TILD: '~'
+    UK_DQUO: '"'
     LSFT(KC_COMM): '<'
     LSFT(KC_DOT): '>'
     LSFT(KC_SCLN): ':'
@@ -32,9 +37,7 @@ parse_config:
     LSFT(KC_4): '$'
     LSFT(KC_1): '!'
     LSFT(KC_8): '*'
-    LSFT(KC_2): '@'
     LSFT(KC_MINS): '_'
-    LSFT(KC_GRV): '~'
     LSG(KC_4): Mac Shot
     LSA(KC_V): "Alt+\nShift+\nV"
     KC_NO: {t: '—', type: disabled}
@@ -50,8 +53,9 @@ parse_config:
     MINS: '-'
     LBRC: '['
     RBRC: ']'
-    BSLS: '\'
-    NUHS: 'ISO #'
+    BSLS: '#'
+    NUHS: '#'
+    NUBS: '\'
     TAB: Tab
     SPC: Space
     ENT: Enter

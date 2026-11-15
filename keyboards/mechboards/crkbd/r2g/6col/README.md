@@ -1,8 +1,8 @@
 # Mechboards Corne Pro R2G
 
 This is the user's 42-key Mechboards Corne Pro R2G, with RP2040 controllers
-and a USB-C cable between its halves. The board supports RGB, LCD displays,
-and optional encoders. Its QMK target is `mechboards/crkbd/r2g/6col`.
+and a USB-C cable between its halves. This unit has RGB and LCD displays,
+with no encoders fitted. Its QMK target is `mechboards/crkbd/r2g/6col`.
 The upstream `crkbd/r2g` and `mechboards/crkbd/pro` targets describe different
 hardware; do not substitute them based on the Corne name.
 
@@ -63,16 +63,16 @@ local under `backups/2026-11-15/`; see the
 
 The repository builds upstream QMK using [the source pin](../../../../../qmk.mk)
 and [vendored hardware support](../../../../../vendor/mechboards/README.md).
-Both halves were then flashed with upstream QMK **0.34.8**, revision
+Both halves were first flashed with upstream QMK **0.34.8**, revision
 `ec8a1b6549a059cac1d284ec8b6377f63af75d05`, using this repository's `chris`
-keymap. The installed UF2 has SHA-256
+keymap. That initial UF2 has SHA-256
 `5200b11022856531e5cbf0d912c16a4076d2c00dddc08e156b1512c87c7c298a`.
 Both writes passed verification, and both halves enumerated as QMK keyboards.
 
-This build has no VIA or Vial support. It provides a `QK_BOOT` key on FN and
+The upstream build has no VIA or Vial support. It provides a `QK_BOOT` key on FN and
 Bootmagic on Q for the left half and P for the right. Each half's Bootmagic
 entry was exercised independently with the split link disconnected after
-installation, followed by another successful firmware readback verification.
+that first installation, followed by another successful firmware readback verification.
 The user selected these upstream QMK mechanisms for future updates.
 
 With the halves linked and USB connected to the left, typing worked and the
@@ -84,6 +84,29 @@ The installed layout comes from the [source keymap](keymaps/chris/keymap.c).
 Bootmagic was exercised during installation and reset persistent settings to
 firmware defaults. The original saved Vial layout and settings remain in the
 full flash backups; they are not active in this upstream build.
+
+### UK symbols and encoder-free update
+
+Both halves were subsequently updated on November 15, 2026, with encoder
+rotation and switch scanning disabled and the 42-key `LAYOUT_split_3x6_3`
+layout. The keymap targets an English (UK) host layout using UK symbol aliases;
+see the [host layout notes](keymaps/chris/README.md#host-keyboard-layout).
+
+The installed UF2 has SHA-256
+`7c52290ddf88539d62efa217bbe7f71e3a1ed12922e617a57eb5060eb258716c`.
+Both writes passed verification. Before either write, both halves' then-current
+full flash was saved and verified through FN `QK_BOOT`, preserving settings.
+Those snapshots, the selected UF2, and verification logs remain local under
+`backups/2026-11-15-uk/`. The original Vial backups remain intact.
+
+The user confirmed linked typing and the corrected UK symbols work after
+reconnecting normally. Per the user's request, standalone recovery tests were
+not repeated for this update. The Q/P Bootmagic configuration and FN `QK_BOOT`
+binding are unchanged from the previously verified installation.
+
+The source keymap subsequently replaces the duplicate grave on SYM's outer-right
+home-row key with double quote, beside single quote. That binding is not present
+in the installed image recorded above; it requires a further firmware update.
 
 ## Manufacturer references
 

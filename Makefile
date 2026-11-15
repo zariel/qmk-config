@@ -30,6 +30,8 @@ prepare:
 		{ echo 'QMK revision differs from qmk.mk; run make setup.' >&2; exit 1; }; \
 	fi
 	# QMK discovers board definitions in its firmware tree, outside userspace.
+	# The vendored R2G subtree owns this path, including removal of obsolete files.
+	rm -rf "$(QMK_HOME)/keyboards/mechboards/crkbd/r2g"
 	cp -R vendor/mechboards/keyboards/. "$(QMK_HOME)/keyboards/"
 	mkdir -p "$(QMK_HOME)/keyboards/mechboards/crkbd/r2g/qp_font"
 	cp vendor/pixelify-sans/generated/*.qff.[ch] "$(QMK_HOME)/keyboards/mechboards/crkbd/r2g/qp_font/"
@@ -39,10 +41,11 @@ build: prepare
 
 render: prepare
 	mkdir -p .build/render
-	qmk c2json -kb mechboards/crkbd/r2g/6col -km chris -o .build/render/keymap.json $(CORNE_KEYMAP)/keymap.c
+	# Preserve language aliases for diagram labels; the firmware build expands them.
+	qmk c2json --no-cpp -kb mechboards/crkbd/r2g/6col -km chris -o .build/render/keymap.json $(CORNE_KEYMAP)/keymap.c
 	qmk info -kb mechboards/crkbd/r2g/6col -f json > .build/render/info.json
 	keymap -c $(CORNE_KEYMAP)/render.yaml parse -q .build/render/keymap.json -l BASE NAV SYM FN -o .build/render/keymap.yaml
-	keymap -c $(CORNE_KEYMAP)/render.yaml draw -j .build/render/info.json -l LAYOUT_split_3x6_3_enc -o $(CORNE_KEYMAP)/layers.svg .build/render/keymap.yaml
+	keymap -c $(CORNE_KEYMAP)/render.yaml draw -j .build/render/info.json -l LAYOUT_split_3x6_3 -o $(CORNE_KEYMAP)/layers.svg .build/render/keymap.yaml
 
 package: build
 	python3 scripts/package.py
