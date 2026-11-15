@@ -1,0 +1,86 @@
+draw_config:
+  dark_mode: false
+  append_colon_to_layer_header: false
+  shrink_wide_legends: 6
+  svg_extra_style: |
+    svg.keymap { background: white; }
+    rect.key { fill: #f8fafc; stroke: #94a3b8; }
+    text { fill: #0f172a; }
+    text.label { font-weight: 700; }
+    .layer rect.key { rx: 7; }
+    .trans text { fill: #64748b; }
+    .disabled text { fill: #94a3b8; }
+    .boot rect.key { fill: #ffedd5; stroke: #ea580c; }
+    .layer-key rect.key { fill: #dbeafe; stroke: #3b82f6; }
+
+parse_config:
+  raw_binding_map:
+    MO(NAV): {t: NAV, h: hold, type: layer-key}
+    MO(SYM): {t: SYM, h: hold, type: layer-key}
+    OSM(MOD_LCTL): {t: Ctrl, h: one-shot}
+    OSM(MOD_LALT): {t: Alt, h: one-shot}
+    OSM(MOD_LGUI): {t: GUI, h: one-shot}
+    OSM(MOD_LSFT): {t: Shift, h: one-shot}
+    LSFT_T(KC_EQL): {t: '=', h: Shift}
+    LSFT(KC_BSLS): '|'
+    LSFT(KC_COMM): '<'
+    LSFT(KC_DOT): '>'
+    LSFT(KC_SCLN): ':'
+    LSFT(KC_9): '('
+    LSFT(KC_0): ')'
+    LSFT(KC_7): '&'
+    LSFT(KC_4): '$'
+    LSFT(KC_1): '!'
+    LSFT(KC_8): '*'
+    LSFT(KC_2): '@'
+    LSFT(KC_MINS): '_'
+    LSFT(KC_GRV): '~'
+    LSG(KC_4): Mac Shot
+    LSA(KC_V): "Alt+\nShift+\nV"
+    KC_NO: {t: '—', type: disabled}
+    QK_BOOT: {t: Boot, type: boot}
+    QK_RBT: {t: Reboot, type: boot}
+  qmk_keycode_map:
+    SCLN: ';'
+    QUOT: "'"
+    COMM: ','
+    DOT: '.'
+    SLSH: '/'
+    GRV: '`'
+    MINS: '-'
+    LBRC: '['
+    RBRC: ']'
+    BSLS: '\'
+    NUHS: 'ISO #'
+    TAB: Tab
+    SPC: Space
+    ENT: Enter
+    BSPC: Bksp
+    ESC: Esc
+    DEL: Del
+    LEFT: '←'
+    DOWN: '↓'
+    UP: '↑'
+    RGHT: '→'
+    HOME: Home
+    PGDN: PgDn
+    PGUP: PgUp
+    END: End
+    CW_TOGG: Caps Word
+    RM_TOGG: RGB Toggle
+    RM_NEXT: RGB Next
+    RM_HUEU: Hue +
+    RM_HUED: Hue −
+    RM_SATU: Sat +
+    RM_SATD: Sat −
+    RM_VALU: Value +
+    RM_VALD: Value −
+    MPRV: Prev
+    MNXT: Next
+    MPLY: Play/Pause
+    VOLD: Vol −
+    VOLU: Vol +
+    MUTE: Mute
+    BRID: Bright −
+    BRIU: Bright +
+    PSCR: Print Scr

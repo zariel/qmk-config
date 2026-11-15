@@ -21,6 +21,31 @@ repository's TOTEM keymap. The Corne retains all 42 keys and its RGB controls.
 | SYM | Hold the right middle thumb | Numbers, symbols, Shift/equals mod-tap |
 | FN | Hold NAV and SYM together, in either order | F1–F12, RGB, media, brightness, screenshots, bootloader, reset |
 
+## Layer diagrams
+
+![BASE, NAV, SYM, and FN layers in the Corne's physical key arrangement](layers.svg)
+
+`▽` falls through to an active lower layer; `—` disables the key. Small labels
+below a key indicate its hold behavior or a one-shot modifier. The two central
+keys are the optional encoder presses: A on the left and B on the right.
+Symbols use US keycode legends; the host keyboard layout determines the
+characters produced. Encoder rotation bindings are described below.
+
+Regenerate the SVG after editing `keymap.c`. From the repository root:
+
+```sh
+nix develop -c make render
+```
+
+Run `make setup` first in a fresh checkout. Rendering uses QMK's `c2json`
+export and the local board's physical layout with
+[keymap-drawer](https://github.com/caksoylar/keymap-drawer). Presentation labels
+and styling are configured in [`render.yaml`](render.yaml); bindings are read
+from `keymap.c`. Commit the regenerated [`layers.svg`](layers.svg) with keymap
+changes. Rendering does not compile or flash firmware.
+
+## Layer behavior
+
 NAV's left home row provides one-shot Control, Alt, GUI, and Shift on A, S, D,
 and F, followed by Caps Word on G. Arrows follow H/J/K/L ordering. The right
 outer thumb falls through to dedicated Backspace.
@@ -31,15 +56,7 @@ One-shot Shift remains on the outer-left bottom key, and Equal still acts as
 Shift while held.
 
 FN is active only while both NAV and SYM are held. Releasing either thumb
-returns to the remaining layer; releasing both returns to BASE. Its bindings
-are arranged in physical order below. `▽` is transparent, and `—` is disabled.
-
-```text
-RGB toggle   F1       F2       F3       F4       F5          F6       F7       F8       F9       F10       —
-RGB next    F11      F12      Hue+     Sat+     Val+        Prev     Vol-     Play     Vol+      Next      —
-Boot        Hue-     Sat-     Val-      —        —          Mute   Bright-  Bright+   Print    Mac Shot   Reset
-                              GUI      ▽      Space       Enter     ▽     Backspace
-```
+returns to the remaining layer; releasing both returns to BASE.
 
 `Mac Shot` sends Command+Shift+4; `Print` sends Print Screen. The media and
 brightness bindings use standard HID consumer controls. Bootloader and reset

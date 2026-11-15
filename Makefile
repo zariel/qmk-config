@@ -2,6 +2,7 @@ include qmk.mk
 
 QMK_HOME ?= $(CURDIR)/qmk_firmware
 JOBS ?= 4
+CORNE_KEYMAP := keyboards/mechboards/crkbd/r2g/6col/keymaps/chris
 export QMK_HOME
 
 # Source archives contain the complete tree without Git metadata.
@@ -9,7 +10,7 @@ ifeq ($(wildcard $(QMK_HOME)/.git),)
 export SKIP_GIT := yes
 endif
 
-.PHONY: all setup prepare build package
+.PHONY: all setup prepare build package render
 all: build
 
 setup:
@@ -35,6 +36,13 @@ prepare:
 
 build: prepare
 	qmk userspace-compile -j $(JOBS) -p
+
+render: prepare
+	mkdir -p .build/render
+	qmk c2json -kb mechboards/crkbd/r2g/6col -km chris -o .build/render/keymap.json $(CORNE_KEYMAP)/keymap.c
+	qmk info -kb mechboards/crkbd/r2g/6col -f json > .build/render/info.json
+	keymap -c $(CORNE_KEYMAP)/render.yaml parse -q .build/render/keymap.json -l BASE NAV SYM FN -o .build/render/keymap.yaml
+	keymap -c $(CORNE_KEYMAP)/render.yaml draw -j .build/render/info.json -l LAYOUT_split_3x6_3_enc -o $(CORNE_KEYMAP)/layers.svg .build/render/keymap.yaml
 
 package: build
 	python3 scripts/package.py
