@@ -21,6 +21,21 @@ repository's TOTEM keymap. The Corne retains all 42 keys and its RGB controls.
 | SYM | Hold the right middle thumb | Numbers, symbols, Shift/equals mod-tap |
 | FN | Hold NAV and SYM together, in either order | F1–F12, RGB, media, brightness, screenshots, bootloader, reset |
 
+## Copy and paste combos
+
+Press X + C together to copy, or C + V to paste, without holding a modifier.
+macOS and iOS hosts receive Command + C/V, based on QMK's heuristic OS
+detection. Other hosts receive Control + Insert and Shift + Insert.
+
+Ghostty pastes the selection on Shift + Insert by default. To paste the
+clipboard instead, add this to its configuration:
+
+```
+keybind = shift+insert=paste_from_clipboard
+```
+
+The combos require a firmware build that includes them to be flashed.
+
 ## Host keyboard layout
 
 Use an English (UK) host keyboard layout (`gb`, often shown as `en_GB`). The

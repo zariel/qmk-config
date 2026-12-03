@@ -8,6 +8,19 @@ enum layers {
     FN,
 };
 
+enum custom_keycodes {
+    CLIP_COPY = SAFE_RANGE,
+    CLIP_PASTE,
+};
+
+const uint16_t PROGMEM copy_combo[]  = {KC_X, KC_C, COMBO_END};
+const uint16_t PROGMEM paste_combo[] = {KC_C, KC_V, COMBO_END};
+
+combo_t key_combos[] = {
+    COMBO(copy_combo, CLIP_COPY),
+    COMBO(paste_combo, CLIP_PASTE),
+};
+
 const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
     [BASE] = LAYOUT_split_3x6_3(
         KC_TAB,        KC_Q, KC_W, KC_E,          KC_R,    KC_T,        KC_Y,   KC_U,    KC_I,    KC_O,   KC_P,    UK_PIPE,
@@ -39,3 +52,22 @@ layer_state_t layer_state_set_user(layer_state_t state) {
     return update_tri_layer_state(state, NAV, SYM, FN);
 }
 
+
+// Apple hosts use Cmd+C/V. Elsewhere Ctrl+Insert and Shift+Insert avoid the
+// terminal/GUI split of Ctrl+C/V; the terminal must paste the clipboard on
+// Shift+Insert.
+bool process_record_user(uint16_t keycode, keyrecord_t *record) {
+    if (keycode != CLIP_COPY && keycode != CLIP_PASTE) {
+        return true;
+    }
+    if (record->event.pressed) {
+        os_variant_t os    = detected_host_os();
+        bool         apple = os == OS_MACOS || os == OS_IOS;
+        if (keycode == CLIP_COPY) {
+            tap_code16(apple ? LGUI(KC_C) : LCTL(KC_INS));
+        } else {
+            tap_code16(apple ? LGUI(KC_V) : LSFT(KC_INS));
+        }
+    }
+    return false;
+}
