@@ -106,7 +106,19 @@ binding are unchanged from the previously verified installation.
 
 The source keymap subsequently replaces the duplicate grave on SYM's outer-right
 home-row key with double quote, beside single quote. That binding is not present
-in the installed image recorded above; it requires a further firmware update.
+in the image recorded above; the update below includes it.
+
+### Copy and paste combo update
+
+On December 3, 2026, both halves were flashed with the build that adds the
+[copy and paste combos](keymaps/chris/README.md#copy-and-paste-combos) and the
+SYM double quote. The UF2 has SHA-256
+`54d22cdc6e39a12e084cae58d6cac45533843028f7b7e207cddf68c9e0133d05`.
+Both halves' full flash was saved and verified through `QK_BOOT` before either
+write, and both writes passed verification. The keyboard enumerated afterwards;
+typing and the changed bindings have not yet been confirmed in use. Recovery
+tests were not repeated. The snapshots, UF2 and logs remain local under
+`backups/2026-12-03-combos/`.
 
 ## Manufacturer references
 
