@@ -14,7 +14,7 @@
         in
         {
           default = pkgs.mkShellNoCC {
-            packages = [ pkgs.qmk pkgs.git pkgs.python3 pkgs.keymap-drawer ]
+            packages = [ pkgs.qmk pkgs.git pkgs.python3 pkgs.keymap-drawer pkgs.picotool ]
               ++ pkgs.lib.optionals pkgs.stdenv.hostPlatform.isLinux [ pkgs.usbutils ];
           };
         });

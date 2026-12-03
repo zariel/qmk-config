@@ -79,6 +79,19 @@ nix shell nixpkgs#picotool -c picotool reboot
 
 ## Install replacement firmware
 
+For a routine keymap update on upstream QMK, with unchanged recovery behavior:
+
+```sh
+nix develop -c make flash
+```
+
+This builds, then asks for each half's bootloader in turn through `QK_BOOT`. It
+identifies halves by flash ID, saves and verifies both before writing either,
+and verifies both writes. It needs no typing once started, and takes three
+bootloader entries. Snapshots and logs go to a new directory under `backups/`.
+Check the changed bindings on the keyboard afterwards. For first installation or
+changes to recovery behavior, follow the manual steps below.
+
 Before installing, verify that the image targets this exact board, provides
 independent bootloader entry on each half, and matches the intended layout and
 settings policy. Keep the source revision and build materials with the image.

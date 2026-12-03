@@ -120,6 +120,16 @@ typing and the changed bindings have not yet been confirmed in use. Recovery
 tests were not repeated. The snapshots, UF2 and logs remain local under
 `backups/2026-12-03-combos/`.
 
+### Combo and symbol layer update
+
+Later on December 3, 2026, both halves were flashed with `make flash`, adding
+the Shift, Control and Tab combos, the revised SYM layer and the Copy and Paste
+keys. The UF2 has SHA-256
+`937e292bb9ac048f111a5d69f6cbe8b3e8507a693ea715d3315da8437054bd7c`.
+Both full flash backups and both writes passed verification, and the user
+reported that the update worked. Recovery tests were not repeated. The
+snapshots, UF2 and logs remain local under `backups/2026-12-03-225852/`.
+
 ## Manufacturer references
 
 - [R2G hardware source and bootloader notes](https://github.com/MechboardsLTD/vial-qmk/tree/1bf4f3183a8d05ef2ff1010a61740071bfa69139/keyboards/mechboards/crkbd/r2g)
