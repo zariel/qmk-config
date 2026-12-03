@@ -17,24 +17,27 @@ repository's TOTEM keymap. The Corne retains all 42 keys and its RGB controls.
 | Layer | Access | Contents |
 | --- | --- | --- |
 | BASE | Default | QWERTY, one-shot Ctrl/Shift/GUI, six thumb keys |
-| NAV | Hold the left middle thumb | Numbers, one-shot modifiers, arrows, navigation, Caps Word, Alt shortcuts |
-| SYM | Hold the right middle thumb | Numbers, symbols, Shift/equals mod-tap |
+| NAV | Hold the left middle thumb | Numbers, one-shot modifiers, arrows, navigation, Caps Word |
+| SYM | Hold the right middle thumb | Symbols, Shift/equals mod-tap |
 | FN | Hold NAV and SYM together, in either order | F1–F12, RGB, media, brightness, screenshots, bootloader, reset |
 
-## Copy and paste combos
+## Combos
 
-Press X + C together to copy, or C + V to paste, without holding a modifier.
-macOS and iOS hosts receive Command + C/V, based on QMK's heuristic OS
-detection. Other hosts receive Control + Insert and Shift + Insert.
+Press both keys together on BASE. The original keys remain available.
 
-Ghostty pastes the selection on Shift + Insert by default. To paste the
-clipboard instead, add this to its configuration:
+| Keys | Action |
+| --- | --- |
+| F + J | One-shot Shift |
+| J + K | One-shot Control |
+| S + D | Tab |
+| X + C | Copy |
+| C + V | Paste |
 
-```
-keybind = shift+insert=paste_from_clipboard
-```
-
-The combos require a firmware build that includes them to be flashed.
+Copy and paste send Command + C/V to macOS and iOS hosts, based on QMK's
+heuristic OS detection. Other hosts receive the Copy and Paste keys
+(`XF86Copy`, `XF86Paste`), which need a host binding where applications do not
+handle them. The user's niri configuration translates them for terminals and
+other applications.
 
 ## Host keyboard layout
 
@@ -45,10 +48,11 @@ from US layouts.
 - Pipe (`|`): the base-layer outer top-right key, immediately to the right of P.
 - Backslash (`\`): hold SYM and press L. Adding Shift produces pipe.
 - Hash (`#`): SYM's outer top-right key.
+- `^ % + ?`: SYM + Q, W, E, R. Braces `{ }`: SYM + U, I.
 - At (`@`): SYM + B; tilde (`~`): SYM + Escape.
 - Double quote (`"`): SYM + the outer-right home-row key (Quote on BASE),
   beside single quote on SYM + Semicolon. Shift + 2 also produces `"`.
-- Pound (`£`): Shift + 3 on NAV or SYM;
+- Pound (`£`): Shift + 3 on NAV;
   Shift + Quote produces `@` with a UK host layout.
 
 These bindings require the UK-symbol firmware build to be flashed; changing

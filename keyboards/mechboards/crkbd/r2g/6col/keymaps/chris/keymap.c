@@ -15,10 +15,16 @@ enum custom_keycodes {
 
 const uint16_t PROGMEM copy_combo[]  = {KC_X, KC_C, COMBO_END};
 const uint16_t PROGMEM paste_combo[] = {KC_C, KC_V, COMBO_END};
+const uint16_t PROGMEM shift_combo[] = {KC_F, KC_J, COMBO_END};
+const uint16_t PROGMEM ctrl_combo[]  = {KC_J, KC_K, COMBO_END};
+const uint16_t PROGMEM tab_combo[]   = {KC_S, KC_D, COMBO_END};
 
 combo_t key_combos[] = {
     COMBO(copy_combo, CLIP_COPY),
     COMBO(paste_combo, CLIP_PASTE),
+    COMBO(shift_combo, OSM(MOD_LSFT)),
+    COMBO(ctrl_combo, OSM(MOD_LCTL)),
+    COMBO(tab_combo, KC_TAB),
 };
 
 const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
@@ -31,11 +37,11 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
     [NAV] = LAYOUT_split_3x6_3(
         KC_TRNS, KC_1,          KC_2,          KC_3,          KC_4,          KC_5,           KC_6,    KC_7,    KC_8,    KC_9,    KC_0,  KC_BSPC,
         KC_TRNS, OSM(MOD_LCTL), OSM(MOD_LALT), OSM(MOD_LGUI), OSM(MOD_LSFT), CW_TOGG,        KC_LEFT, KC_DOWN, KC_UP,   KC_RGHT, KC_NO, KC_NO,
-        KC_TRNS, KC_NO,         LALT(KC_F),    LALT(KC_V),    LALT(KC_N),    LSA(KC_V),      KC_HOME, KC_PGDN, KC_PGUP, KC_END,  KC_NO, KC_DEL,
+        KC_TRNS, KC_NO,         KC_NO,         KC_NO,         KC_NO,         KC_NO,          KC_HOME, KC_PGDN, KC_PGUP, KC_END,  KC_NO, KC_DEL,
                                                KC_TRNS,       KC_NO,         KC_TRNS,        KC_TRNS, KC_TRNS, KC_TRNS
     ),
     [SYM] = LAYOUT_split_3x6_3(
-        KC_TRNS, KC_1,          KC_2,         KC_3,          KC_4,           KC_5,            KC_6,          KC_7,       KC_8,    KC_9,    KC_0,    UK_HASH,
+        KC_TRNS, UK_CIRC,       UK_PERC,      UK_PLUS,      UK_QUES,        KC_NO,           KC_NO,         UK_LCBR,    UK_RCBR, KC_NO,   KC_NO,   UK_HASH,
         KC_TRNS, LSFT(KC_COMM), LSFT(KC_DOT), LSFT(KC_SCLN), LSFT_T(KC_EQL), KC_GRV,          KC_MINS,       LSFT(KC_9), KC_LBRC, UK_BSLS, KC_QUOT, UK_DQUO,
         KC_TRNS, LSFT(KC_7),    LSFT(KC_4),   LSFT(KC_1),    LSFT(KC_8),     UK_AT,           LSFT(KC_MINS), LSFT(KC_0), KC_RBRC, KC_DOT,  KC_SLSH, UK_TILD,
                                               KC_TRNS,       KC_TRNS,        KC_TRNS,         KC_TRNS,       KC_NO,      KC_TRNS
@@ -53,9 +59,8 @@ layer_state_t layer_state_set_user(layer_state_t state) {
 }
 
 
-// Apple hosts use Cmd+C/V. Elsewhere Ctrl+Insert and Shift+Insert avoid the
-// terminal/GUI split of Ctrl+C/V; the terminal must paste the clipboard on
-// Shift+Insert.
+// Apple hosts use Cmd+C/V. Elsewhere send the Copy and Paste keys, which the
+// host maps to each application's own shortcut.
 bool process_record_user(uint16_t keycode, keyrecord_t *record) {
     if (keycode != CLIP_COPY && keycode != CLIP_PASTE) {
         return true;
@@ -64,9 +69,9 @@ bool process_record_user(uint16_t keycode, keyrecord_t *record) {
         os_variant_t os    = detected_host_os();
         bool         apple = os == OS_MACOS || os == OS_IOS;
         if (keycode == CLIP_COPY) {
-            tap_code16(apple ? LGUI(KC_C) : LCTL(KC_INS));
+            tap_code16(apple ? LGUI(KC_C) : KC_COPY);
         } else {
-            tap_code16(apple ? LGUI(KC_V) : LSFT(KC_INS));
+            tap_code16(apple ? LGUI(KC_V) : KC_PASTE);
         }
     }
     return false;
