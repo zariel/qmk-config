@@ -17,8 +17,8 @@ repository's TOTEM keymap. The Corne retains all 42 keys and its RGB controls.
 | Layer | Access | Contents |
 | --- | --- | --- |
 | BASE | Default | QWERTY, one-shot Ctrl/Shift/GUI, six thumb keys |
-| NAV | Hold the left middle thumb | Numbers, one-shot modifiers, arrows, navigation, Caps Word |
-| SYM | Hold the right middle thumb | Symbols, Shift/equals mod-tap |
+| NAV | Hold the left middle thumb | One-shot modifiers, arrows, navigation, Caps Word, braces and occasional symbols |
+| SYM | Hold the right middle thumb | Numbers, operators, brackets, Shift/equals mod-tap |
 | FN | Hold NAV and SYM together, in either order | F1–F12, RGB, media, brightness, screenshots, bootloader, reset |
 
 ## Combos
@@ -48,11 +48,12 @@ from US layouts.
 - Pipe (`|`): the base-layer outer top-right key, immediately to the right of P.
 - Backslash (`\`): hold SYM and press L. Adding Shift produces pipe.
 - Hash (`#`): SYM's outer top-right key.
-- `^ % + ?`: SYM + Q, W, E, R. Braces `{ }`: SYM + U, I.
-- At (`@`): SYM + B; tilde (`~`): SYM + Escape.
-- Double quote (`"`): SYM + the outer-right home-row key (Quote on BASE),
-  beside single quote on SYM + Semicolon. Shift + 2 also produces `"`.
-- Pound (`£`): Shift + 3 on NAV;
+- Plus (`+`): SYM + G; percent (`%`): SYM + B; tilde (`~`): SYM + Escape.
+- Caret (`^`), braces (`{ }`) and at (`@`): NAV + Y, U, I, O.
+- Grave: NAV + Semicolon; question mark (`?`): NAV + Slash.
+- Double quote (`"`): SYM + the outer-right home-row key (Quote on BASE).
+  Shift + 2 also produces `"`.
+- Pound (`£`): Shift + 3 on SYM;
   Shift + Quote produces `@` with a UK host layout.
 
 These bindings require the UK-symbol firmware build to be flashed; changing
@@ -83,10 +84,13 @@ changes. Rendering does not compile or flash firmware.
 
 NAV's left home row provides one-shot Control, Alt, GUI, and Shift on A, S, D,
 and F, followed by Caps Word on G. Arrows follow H/J/K/L ordering. The right
-outer thumb falls through to dedicated Backspace.
+outer thumb falls through to dedicated Backspace. NAV's symbols sit on the
+right hand, opposite the thumb that holds the layer.
 
-On SYM, Grave is on G, single quote is on the Semicolon position, and double
-quote is on the outer-right home-row key. The left outer
+SYM keeps the digits, arithmetic and comparison operators, round and square
+brackets, comma, dot, slash and colon together, and the thumbs fall through to
+Space, Enter and Backspace. Addresses, versions, lists and arithmetic can
+therefore be typed without leaving the layer. The left outer
 thumb falls through to one-shot GUI, keeping Command/Super shortcuts available.
 One-shot Shift remains on the outer-left bottom key, and Equal still acts as
 Shift while held.
