@@ -130,6 +130,15 @@ Both full flash backups and both writes passed verification, and the user
 reported that the update worked. Recovery tests were not repeated. The
 snapshots, UF2 and logs remain local under `backups/2026-12-03-225852/`.
 
+### Number and symbol layer update
+
+On December 5, 2026, the user flashed both halves with `make flash`, returning
+the number row to SYM and moving the less frequent symbols to NAV. The UF2 has
+SHA-256 `ee73c3e92ac923d0e539c40c3c5e1b49d64742105a41efc1e7edcb2c20ccdddc`.
+Both full flash backups and both writes passed verification. The new bindings
+have not yet been confirmed in use, and recovery tests were not repeated. The
+snapshots, UF2 and logs remain local under `backups/2026-12-05-122822/`.
+
 ## Manufacturer references
 
 - [R2G hardware source and bootloader notes](https://github.com/MechboardsLTD/vial-qmk/tree/1bf4f3183a8d05ef2ff1010a61740071bfa69139/keyboards/mechboards/crkbd/r2g)

@@ -35,7 +35,7 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
                                    OSM(MOD_LGUI), MO(NAV), KC_SPC,      KC_ENT, MO(SYM), KC_BSPC
     ),
     [NAV] = LAYOUT_split_3x6_3(
-        KC_TRNS, KC_NO,         KC_NO,         KC_NO,         KC_NO,         KC_NO,          UK_CIRC, UK_LCBR, UK_RCBR, UK_AT,   KC_NO,   KC_BSPC,
+        KC_TRNS, KC_NO,         KC_NO,         KC_NO,         KC_NO,         KC_NO,          UK_CIRC, UK_LCBR, UK_RCBR, UK_PERC, KC_NO,   KC_BSPC,
         KC_TRNS, OSM(MOD_LCTL), OSM(MOD_LALT), OSM(MOD_LGUI), OSM(MOD_LSFT), CW_TOGG,        KC_LEFT, KC_DOWN, KC_UP,   KC_RGHT, KC_GRV,  KC_NO,
         KC_TRNS, KC_NO,         KC_NO,         KC_NO,         KC_NO,         KC_NO,          KC_HOME, KC_PGDN, KC_PGUP, KC_END,  UK_QUES, KC_DEL,
                                                KC_TRNS,       KC_NO,         KC_TRNS,        KC_TRNS, KC_TRNS, KC_TRNS
@@ -43,7 +43,7 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
     [SYM] = LAYOUT_split_3x6_3(
         KC_TRNS, KC_1,          KC_2,         KC_3,          KC_4,           KC_5,            KC_6,          KC_7,       KC_8,    KC_9,    KC_0,    UK_HASH,
         KC_TRNS, LSFT(KC_COMM), LSFT(KC_DOT), LSFT(KC_SCLN), LSFT_T(KC_EQL), UK_PLUS,         KC_MINS,       LSFT(KC_9), KC_LBRC, UK_BSLS, KC_COMM, UK_DQUO,
-        KC_TRNS, LSFT(KC_7),    LSFT(KC_4),   LSFT(KC_1),    LSFT(KC_8),     UK_PERC,         LSFT(KC_MINS), LSFT(KC_0), KC_RBRC, KC_DOT,  KC_SLSH, UK_TILD,
+        KC_TRNS, LSFT(KC_7),    LSFT(KC_4),   LSFT(KC_1),    LSFT(KC_8),     UK_AT,           LSFT(KC_MINS), LSFT(KC_0), KC_RBRC, KC_DOT,  KC_SLSH, UK_TILD,
                                               KC_TRNS,       KC_TRNS,        KC_TRNS,         KC_TRNS,       KC_NO,      KC_TRNS
     ),
     [FN] = LAYOUT_split_3x6_3(

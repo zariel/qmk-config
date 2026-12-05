@@ -48,8 +48,8 @@ from US layouts.
 - Pipe (`|`): the base-layer outer top-right key, immediately to the right of P.
 - Backslash (`\`): hold SYM and press L. Adding Shift produces pipe.
 - Hash (`#`): SYM's outer top-right key.
-- Plus (`+`): SYM + G; percent (`%`): SYM + B; tilde (`~`): SYM + Escape.
-- Caret (`^`), braces (`{ }`) and at (`@`): NAV + Y, U, I, O.
+- Plus (`+`): SYM + G; at (`@`): SYM + B; tilde (`~`): SYM + Escape.
+- Caret (`^`), braces (`{ }`) and percent (`%`): NAV + Y, U, I, O.
 - Grave: NAV + Semicolon; question mark (`?`): NAV + Slash.
 - Double quote (`"`): SYM + the outer-right home-row key (Quote on BASE).
   Shift + 2 also produces `"`.
