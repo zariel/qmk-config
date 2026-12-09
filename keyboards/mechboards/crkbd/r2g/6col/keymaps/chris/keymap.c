@@ -11,6 +11,7 @@ enum layers {
 enum custom_keycodes {
     CLIP_COPY = SAFE_RANGE,
     CLIP_PASTE,
+    HOME_PATH,
 };
 
 const uint16_t PROGMEM copy_combo[]  = {KC_X, KC_C, COMBO_END};
@@ -18,6 +19,7 @@ const uint16_t PROGMEM paste_combo[] = {KC_C, KC_V, COMBO_END};
 const uint16_t PROGMEM shift_combo[] = {KC_F, KC_J, COMBO_END};
 const uint16_t PROGMEM ctrl_combo[]  = {KC_J, KC_K, COMBO_END};
 const uint16_t PROGMEM tab_combo[]   = {KC_S, KC_D, COMBO_END};
+const uint16_t PROGMEM home_combo[]  = {KC_COMM, KC_DOT, COMBO_END};
 
 combo_t key_combos[] = {
     COMBO(copy_combo, CLIP_COPY),
@@ -25,6 +27,7 @@ combo_t key_combos[] = {
     COMBO(shift_combo, OSM(MOD_LSFT)),
     COMBO(ctrl_combo, OSM(MOD_LCTL)),
     COMBO(tab_combo, KC_TAB),
+    COMBO(home_combo, HOME_PATH),
 };
 
 const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
@@ -41,9 +44,9 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
                                                KC_TRNS,       KC_NO,         KC_TRNS,        KC_TRNS, KC_TRNS, KC_TRNS
     ),
     [SYM] = LAYOUT_split_3x6_3(
-        KC_TRNS, KC_1,          KC_2,         KC_3,          KC_4,           KC_5,            KC_6,          KC_7,       KC_8,    KC_9,    KC_0,    UK_HASH,
-        KC_TRNS, LSFT(KC_COMM), LSFT(KC_DOT), LSFT(KC_SCLN), LSFT_T(KC_EQL), UK_PLUS,         KC_MINS,       LSFT(KC_9), KC_LBRC, UK_BSLS, KC_COMM, UK_DQUO,
-        KC_TRNS, LSFT(KC_7),    LSFT(KC_4),   LSFT(KC_1),    LSFT(KC_8),     UK_AT,           LSFT(KC_MINS), LSFT(KC_0), KC_RBRC, KC_DOT,  KC_SLSH, UK_TILD,
+        UK_GRV,  KC_1,          KC_2,         KC_3,          KC_4,           KC_5,            KC_6,          KC_7,       KC_8,    KC_9,    KC_0,    UK_HASH,
+        KC_TRNS, LSFT(KC_COMM), LSFT(KC_DOT), LSFT(KC_SCLN), LSFT_T(KC_EQL), UK_PLUS,         KC_MINS,       LSFT(KC_9), KC_LBRC, UK_PIPE, KC_COMM, UK_DQUO,
+        KC_TRNS, LSFT(KC_7),    LSFT(KC_4),   LSFT(KC_1),    LSFT(KC_8),     UK_AT,           LSFT(KC_MINS), LSFT(KC_0), KC_RBRC, KC_DOT,  KC_SLSH, UK_BSLS,
                                               KC_TRNS,       KC_TRNS,        KC_TRNS,         KC_TRNS,       KC_NO,      KC_TRNS
     ),
     [FN] = LAYOUT_split_3x6_3(
@@ -59,9 +62,18 @@ layer_state_t layer_state_set_user(layer_state_t state) {
 }
 
 
-// Apple hosts use Cmd+C/V. Elsewhere send the Copy and Paste keys, which the
-// host maps to each application's own shortcut.
 bool process_record_user(uint16_t keycode, keyrecord_t *record) {
+    // UK_TILD rather than SEND_STRING, whose default table assumes a US layout.
+    if (keycode == HOME_PATH) {
+        if (record->event.pressed) {
+            tap_code16(UK_TILD);
+            tap_code16(UK_SLSH);
+        }
+        return false;
+    }
+
+    // Apple hosts use Cmd+C/V. Elsewhere send the Copy and Paste keys, which
+    // the host maps to each application's own shortcut.
     if (keycode != CLIP_COPY && keycode != CLIP_PASTE) {
         return true;
     }

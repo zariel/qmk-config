@@ -33,6 +33,7 @@ parse_config:
     UK_HASH: '#'
     UK_AT: '@'
     UK_TILD: '~'
+    UK_GRV: '`'
     UK_DQUO: '"'
     LSFT(KC_COMM): '<'
     LSFT(KC_DOT): '>'

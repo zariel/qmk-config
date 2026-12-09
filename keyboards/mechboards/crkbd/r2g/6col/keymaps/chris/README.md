@@ -32,6 +32,7 @@ Press both keys together on BASE. The original keys remain available.
 | S + D | Tab |
 | X + C | Copy |
 | C + V | Paste |
+| Comma + Dot | `~/` |
 
 Copy and paste send Command + C/V to macOS and iOS hosts, based on QMK's
 heuristic OS detection. Other hosts receive the Copy and Paste keys
@@ -45,12 +46,15 @@ Use an English (UK) host keyboard layout (`gb`, often shown as `en_GB`). The
 keymap uses QMK's `keymap_uk.h` aliases for symbols whose USB keycodes differ
 from US layouts.
 
-- Pipe (`|`): the base-layer outer top-right key, immediately to the right of P.
-- Backslash (`\`): hold SYM and press L. Adding Shift produces pipe.
-- Hash (`#`): SYM's outer top-right key.
-- Plus (`+`): SYM + G; at (`@`): SYM + B; tilde (`~`): SYM + Escape.
+- Pipe (`|`): SYM + L, or the base-layer outer top-right key, immediately to
+  the right of P.
+- Backslash (`\`): SYM + Escape. Adding Shift produces pipe.
+- Hash (`#`): SYM's outer top-right key; adding Shift produces tilde (`~`).
+- Home path (`~/`): press Comma and Dot together on BASE.
+- Plus (`+`): SYM + G; at (`@`): SYM + B.
 - Caret (`^`), braces (`{ }`) and percent (`%`): NAV + Y, U, I, O.
-- Grave: NAV + Semicolon; question mark (`?`): NAV + Slash.
+- Grave (`` ` ``): SYM + Tab, left of 1, or NAV + Semicolon; question mark
+  (`?`): NAV + Slash.
 - Double quote (`"`): SYM + the outer-right home-row key (Quote on BASE).
   Shift + 2 also produces `"`.
 - Pound (`£`): Shift + 3 on SYM;

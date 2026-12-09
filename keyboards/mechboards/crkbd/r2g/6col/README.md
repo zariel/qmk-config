@@ -139,6 +139,10 @@ Both full flash backups and both writes passed verification. The new bindings
 have not yet been confirmed in use, and recovery tests were not repeated. The
 snapshots, UF2 and logs remain local under `backups/2026-12-05-122822/`.
 
+The source keymap subsequently adds the Comma + Dot `~/` combo and moves pipe,
+backslash and grave on SYM. Those bindings are not present in the image recorded
+above.
+
 ## Manufacturer references
 
 - [R2G hardware source and bootloader notes](https://github.com/MechboardsLTD/vial-qmk/tree/1bf4f3183a8d05ef2ff1010a61740071bfa69139/keyboards/mechboards/crkbd/r2g)
