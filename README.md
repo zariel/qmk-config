@@ -19,7 +19,7 @@ instructions.
 - [Keymap and layers](keyboards/mechboards/crkbd/r2g/6col/keymaps/chris/README.md)
 - [Bootloader and firmware installation](keyboards/mechboards/crkbd/r2g/6col/firmware.md)
 - [Backups and restoration](backups/README.md)
-- [Board support provenance](vendor/mechboards/README.md) and [display font](vendor/pixelify-sans/README.md)
+- [Board support provenance](vendor/mechboards/README.md) and [display font](vendor/jetbrains-mono/README.md)
 
 Builds use upstream QMK **0.34.8**, pinned in [`qmk.mk`](qmk.mk), with vendored
 R2G hardware support. This build uses QMK's `QK_BOOT` and per-half Bootmagic
@@ -115,8 +115,8 @@ are covered by the [MIT license](LICENSE). The Mechboards board support and
 local adaptations under `vendor/mechboards/` are covered by
 [GPLv2](LICENSES/GPL-2.0.txt), with the option of later versions where their
 SPDX headers specify `GPL-2.0-or-later`. Their original notices are retained.
-Pixelify Sans font data is covered by its
-[SIL Open Font License 1.1](vendor/pixelify-sans/OFL.txt). QMK's generator
+JetBrains Mono font data is covered by its
+[SIL Open Font License 1.1](vendor/jetbrains-mono/OFL.txt). QMK's generator
 licenses the generated C wrappers under GPL-2.0-or-later while the font data
 retains its original license.
 

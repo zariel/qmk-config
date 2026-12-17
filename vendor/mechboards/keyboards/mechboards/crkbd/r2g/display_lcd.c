@@ -5,8 +5,8 @@
 #include <printf.h>
 #include <ctype.h>
 #include "qp.h"
-#include "qp_font/pixelify18.qff.h"
-#include "qp_font/pixelify24.qff.h"
+#include "qp_font/jetbrains16.qff.h"
+#include "qp_font/jetbrains24.qff.h"
 #include "display_lcd.h"
 #include "version.h"
 #include "lib/lib8tion/lib8tion.h"
@@ -30,8 +30,8 @@ __attribute__((aligned(4))) static uint8_t surface_buffer[SURFACE_REQUIRED_BUFFE
 
 painter_device_t      lcd;
 painter_device_t      surface __attribute__((used));
-painter_font_handle_t pixelify_18;
-painter_font_handle_t pixelify_24;
+painter_font_handle_t display_body;
+painter_font_handle_t display_heading;
 
 static hsv_t ui_hsv = {129, 189, 181};
 static hsv_t last_hsv = {0, 0, 255};
@@ -54,9 +54,9 @@ void drawtext_centered(painter_device_t device, uint16_t x, uint16_t y, uint8_t 
 
 void drawtext_layer(uint16_t x, uint16_t y, uint8_t width, const char *str, uint8_t layer) {
     if (layer == get_highest_layer(layer_state)) {
-        drawtext_centered_recolor(surface, x, y, width, pixelify_24, str, 255, 0, 255, ui_hsv.h, ui_hsv.s, ui_hsv.v);
+        drawtext_centered_recolor(surface, x, y, width, display_heading, str, 255, 0, 255, ui_hsv.h, ui_hsv.s, ui_hsv.v);
     } else {
-        drawtext_centered_recolor(surface, x, y, width, pixelify_24, str, 255, 0, 255, 0, 0, 0);
+        drawtext_centered_recolor(surface, x, y, width, display_heading, str, 255, 0, 255, 0, 0, 0);
     }
 }
 
@@ -73,12 +73,12 @@ void draw_lock_indicators(void) {
     uint8_t num_sat  = leds.num_lock ? ui_hsv.s : 0;
     uint8_t num_val  = leds.num_lock ? ui_hsv.v : 80;
 
-    drawtext_centered_recolor(surface, 0, 193, 38, pixelify_18, "CAP", caps_hue, caps_sat, caps_val, 0, 0, 0);
-    drawtext_centered_recolor(surface, 97, 193, 38, pixelify_18, "NUM", num_hue, num_sat, num_val, 0, 0, 0);
+    drawtext_centered_recolor(surface, 0, 193, 38, display_body, "CAP", caps_hue, caps_sat, caps_val, 0, 0, 0);
+    drawtext_centered_recolor(surface, 97, 193, 38, display_body, "NUM", num_hue, num_sat, num_val, 0, 0, 0);
 }
 
 void draw_layers(void) {
-    drawtext_centered(surface, 0, 10, 135, pixelify_24, "LAYER");
+    drawtext_centered(surface, 0, 10, 135, display_heading, "LAYER");
     drawtext_layer(0, 45, 32, "1", 0);
     drawtext_layer(34, 45, 32, "2", 1);
     drawtext_layer(66, 45, 32, "3", 2);
@@ -87,7 +87,7 @@ void draw_layers(void) {
 
 void draw_os(bool init) {
     if (init) {
-        drawtext_centered(surface, 0, 190, 135, pixelify_24, "OS");
+        drawtext_centered(surface, 0, 190, 135, display_heading, "OS");
         draw_lock_indicators();
     }
     char *os_name;
@@ -108,15 +108,15 @@ void draw_os(bool init) {
             os_name = "Unsure";
             break;
     }
-    qp_rect(surface, 0, 220, LCD_WIDTH-1, 220+pixelify_18->line_height, 0, 0, 0, true);
-    drawtext_centered_recolor(surface, 0, 220, 135, pixelify_18, os_name, ui_hsv.h, ui_hsv.s, ui_hsv.v, 0, 0, 0);
+    qp_rect(surface, 0, 220, LCD_WIDTH-1, 220+display_body->line_height, 0, 0, 0, true);
+    drawtext_centered_recolor(surface, 0, 220, 135, display_body, os_name, ui_hsv.h, ui_hsv.s, ui_hsv.v, 0, 0, 0);
 }
 
 void draw_wpm_text(void) {
     char buffer[64] = {0};
     snprintf(buffer, sizeof(buffer), "WPM:%d", get_current_wpm());
-    qp_rect(surface, 0, 80, LCD_WIDTH - 1, 80 + pixelify_24->line_height, 0, 0, 0, true);
-    drawtext_centered(surface, 0, 80, 135, pixelify_24, buffer);
+    qp_rect(surface, 0, 80, LCD_WIDTH - 1, 80 + display_heading->line_height, 0, 0, 0, true);
+    drawtext_centered(surface, 0, 80, 135, display_heading, buffer);
 }
 
 struct {
@@ -177,23 +177,23 @@ void draw_rgb_text(bool init) {
     char buffer[64] = {0};
     if (init) {
         snprintf(buffer, sizeof(buffer), "RGB");
-        drawtext_centered(surface, 0, 10, 135, pixelify_24, buffer);
+        drawtext_centered(surface, 0, 10, 135, display_heading, buffer);
 
-        qp_drawtext_recolor(surface, 0, 110, pixelify_18, "Hue:", 0, 0, 255, 0, 0, 0);
-        qp_drawtext_recolor(surface, 0, 130, pixelify_18, "Sat:", 0, 0, 255, 0, 0, 0);
-        qp_drawtext_recolor(surface, 0, 150, pixelify_18, "Val:", 0, 0, 255, 0, 0, 0);
+        qp_drawtext_recolor(surface, 0, 110, display_body, "Hue:", 0, 0, 255, 0, 0, 0);
+        qp_drawtext_recolor(surface, 0, 130, display_body, "Sat:", 0, 0, 255, 0, 0, 0);
+        qp_drawtext_recolor(surface, 0, 150, display_body, "Val:", 0, 0, 255, 0, 0, 0);
     }
 
-    qp_rect(surface, LCD_WIDTH / 2, 110, LCD_WIDTH - 1, 110 + pixelify_18->line_height, 0, 0, 0, true);
+    qp_rect(surface, LCD_WIDTH / 2, 110, LCD_WIDTH - 1, 110 + display_body->line_height, 0, 0, 0, true);
     snprintf(buffer, sizeof(buffer), "%d", rgb_matrix_get_hue());
-    drawtext_right_recolor(surface, 110, LCD_WIDTH, pixelify_18, buffer, ui_hsv.h, ui_hsv.s, ui_hsv.v, 0, 0, 0);
+    drawtext_right_recolor(surface, 110, LCD_WIDTH, display_body, buffer, ui_hsv.h, ui_hsv.s, ui_hsv.v, 0, 0, 0);
     // snprintf(buffer, sizeof(buffer), "%d",rgb_matrix_get_sat());
-    // drawtext_right_recolor(surface, 130, LCD_WIDTH, pixelify_18, buffer, ui_hsv.h, ui_hsv.s, ui_hsv.v, 0, 0, 0);
+    // drawtext_right_recolor(surface, 130, LCD_WIDTH, display_body, buffer, ui_hsv.h, ui_hsv.s, ui_hsv.v, 0, 0, 0);
     // snprintf(buffer, sizeof(buffer), "%d",rgb_matrix_get_val());
-    // drawtext_right_recolor(surface, 150, LCD_WIDTH, pixelify_18, buffer, ui_hsv.h, ui_hsv.s, ui_hsv.v, 0, 0, 0);
+    // drawtext_right_recolor(surface, 150, LCD_WIDTH, display_body, buffer, ui_hsv.h, ui_hsv.s, ui_hsv.v, 0, 0, 0);
 
-    draw_bar(rgb_matrix_get_sat(), 255, 45, 130, LCD_WIDTH - 1 - 45, pixelify_18->line_height);
-    draw_bar(rgb_matrix_get_val(), RGB_MATRIX_MAXIMUM_BRIGHTNESS, 45, 150, LCD_WIDTH - 1 - 45, pixelify_18->line_height);
+    draw_bar(rgb_matrix_get_sat(), 255, 45, 130, LCD_WIDTH - 1 - 45, display_body->line_height);
+    draw_bar(rgb_matrix_get_val(), RGB_MATRIX_MAXIMUM_BRIGHTNESS, 45, 150, LCD_WIDTH - 1 - 45, display_body->line_height);
 
     char *mode_name = strdup(rgb_matrix_get_mode_name(rgb_matrix_get_mode()));
     if (mode_name != NULL) {
@@ -219,13 +219,13 @@ void draw_rgb_text(bool init) {
             }
         }
 
-        qp_rect(surface, 0, 30, LCD_WIDTH - 1, 80 + pixelify_18->line_height, 0, 0, 0, true);
-        drawtext_centered_recolor(surface, 0, 40, 135, pixelify_18, &mode_name[0], ui_hsv.h, ui_hsv.s, ui_hsv.v, 0, 0, 0);
+        qp_rect(surface, 0, 30, LCD_WIDTH - 1, 80 + display_body->line_height, 0, 0, 0, true);
+        drawtext_centered_recolor(surface, 0, 40, 135, display_body, &mode_name[0], ui_hsv.h, ui_hsv.s, ui_hsv.v, 0, 0, 0);
         if (underscore_loc[0] > 0) {
-            drawtext_centered_recolor(surface, 0, 60, 135, pixelify_18, &mode_name[underscore_loc[0] + 1], ui_hsv.h, ui_hsv.s, ui_hsv.v, 0, 0, 0);
+            drawtext_centered_recolor(surface, 0, 60, 135, display_body, &mode_name[underscore_loc[0] + 1], ui_hsv.h, ui_hsv.s, ui_hsv.v, 0, 0, 0);
         }
         if (underscore_loc[1] > 0) {
-            drawtext_centered_recolor(surface, 0, 80, 135, pixelify_18, &mode_name[underscore_loc[1] + 1], ui_hsv.h, ui_hsv.s, ui_hsv.v, 0, 0, 0);
+            drawtext_centered_recolor(surface, 0, 80, 135, display_body, &mode_name[underscore_loc[1] + 1], ui_hsv.h, ui_hsv.s, ui_hsv.v, 0, 0, 0);
         }
         free(mode_name);
     }
@@ -235,11 +235,11 @@ void draw_bl_text(bool init) {
     char buffer[64] = {0};
     if (init) {
         snprintf(buffer, sizeof(buffer), "LCD");
-        drawtext_centered(surface, 0, 190, 135, pixelify_24, buffer);
-        qp_drawtext_recolor(surface, 0, 220, pixelify_18, "Bri:", 0, 0, 255, 0, 0, 0);
+        drawtext_centered(surface, 0, 190, 135, display_heading, buffer);
+        qp_drawtext_recolor(surface, 0, 220, display_body, "Bri:", 0, 0, 255, 0, 0, 0);
     }
 
-    draw_bar(get_backlight_level(), BACKLIGHT_LEVELS, 45, 220, LCD_WIDTH - 1 - 45, pixelify_18->line_height);
+    draw_bar(get_backlight_level(), BACKLIGHT_LEVELS, 45, 220, LCD_WIDTH - 1 - 45, display_body->line_height);
 }
 
 void rgb_bl_display_init(void) {
@@ -290,17 +290,17 @@ void display_splash_init(void) {
             line_count++;
         }
     }
-    drawtext_centered(surface, 0, 26, LCD_WIDTH, pixelify_18, "PRODUCT");
-    uint16_t name_top = 47 + (61 - line_count * pixelify_18->line_height) / 2;
+    drawtext_centered(surface, 0, 26, LCD_WIDTH, display_body, "PRODUCT");
+    uint16_t name_top = 47 + (61 - line_count * display_body->line_height) / 2;
     for (uint8_t i = 0; i < line_count; i++) {
-        drawtext_centered_recolor(surface, 0, name_top + i * pixelify_18->line_height, LCD_WIDTH, pixelify_18, name_lines[i], ui_hsv.h, ui_hsv.s, ui_hsv.v, 0, 0, 0);
+        drawtext_centered_recolor(surface, 0, name_top + i * display_body->line_height, LCD_WIDTH, display_body, name_lines[i], ui_hsv.h, ui_hsv.s, ui_hsv.v, 0, 0, 0);
     }
     char build_date[] = QMK_BUILDDATE;
     build_date[10]    = '\0';
-    drawtext_centered(surface, 0, 135, LCD_WIDTH, pixelify_18, "COMPILE DATE");
-    drawtext_centered_recolor(surface, 0, 155, LCD_WIDTH, pixelify_18, build_date, ui_hsv.h, ui_hsv.s, ui_hsv.v, 0, 0, 0);
-    drawtext_centered(surface, 0, 184, LCD_WIDTH, pixelify_18, "COMMIT");
-    drawtext_centered_recolor(surface, 0, 204, LCD_WIDTH, pixelify_18, QMK_GIT_HASH, ui_hsv.h, ui_hsv.s, ui_hsv.v, 0, 0, 0);
+    drawtext_centered(surface, 0, 135, LCD_WIDTH, display_body, "COMPILE DATE");
+    drawtext_centered_recolor(surface, 0, 155, LCD_WIDTH, display_body, build_date, ui_hsv.h, ui_hsv.s, ui_hsv.v, 0, 0, 0);
+    drawtext_centered(surface, 0, 184, LCD_WIDTH, display_body, "COMMIT");
+    drawtext_centered_recolor(surface, 0, 204, LCD_WIDTH, display_body, QMK_GIT_HASH, ui_hsv.h, ui_hsv.s, ui_hsv.v, 0, 0, 0);
 }
 
 __attribute__((weak)) painter_rotation_t get_display_rotation(void) {
@@ -314,8 +314,8 @@ void display_init_kb(void) {
     surface = qp_make_rgb565_surface(LCD_WIDTH, LCD_HEIGHT, surface_buffer);
     qp_init(surface, QP_ROTATION_0);
     // Load fonts
-    pixelify_18 = qp_load_font_mem(font_pixelify18);
-    pixelify_24 = qp_load_font_mem(font_pixelify24);
+    display_body = qp_load_font_mem(font_jetbrains16);
+    display_heading = qp_load_font_mem(font_jetbrains24);
     // A keymap can replace the stock UI and still use the board's refresh task.
     display_task_token = defer_exec(1, display_task_callback, NULL);
     if (!display_init_user()) {

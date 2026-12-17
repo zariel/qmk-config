@@ -11,9 +11,8 @@
 
 extern painter_device_t      lcd;
 extern painter_device_t      surface;
-extern painter_font_handle_t pixelify_14;
-extern painter_font_handle_t pixelify_18;
-extern painter_font_handle_t pixelify_24;
+extern painter_font_handle_t display_body;
+extern painter_font_handle_t display_heading;
 
 void display_init_kb(void);
 bool display_init_user(void);

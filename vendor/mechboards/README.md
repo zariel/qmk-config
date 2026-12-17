@@ -38,8 +38,7 @@ Adapted by Chris Bannister on 2026-11-10:
 - Removed `rgb_matrix_get_mode_name()` from `display_lcd.c`. Upstream QMK
   provides this function when `RGB_MATRIX_MODE_NAME_ENABLE` is enabled.
 - Replaced the Pixellari font references in `display_lcd.c` and
-  `display_lcd.h` with Pixelify Sans. Font sources and notices live in
-  [`../pixelify-sans/`](../pixelify-sans/).
+  `display_lcd.h` with Pixelify Sans.
 
 The electrical matrix, split transport, pin mapping,
 handedness, RGB layout, and display wiring are retained from Mechboards.
@@ -57,3 +56,7 @@ board transfers changed regions to the LCD after the drawing callback and
 applies the panel offsets there. The keymap reuses the board's text centering
 and fonts. Its [status display](../../keyboards/mechboards/crkbd/r2g/6col/keymaps/chris/status.c)
 defines the mode indicators and shortcut legends.
+
+On 2026-12-17 the board switched to [JetBrains Mono](../jetbrains-mono/README.md)
+for both the stock interface and the keymap. The board loads separate body
+and heading fonts so the keymap can position text using each font's line height.

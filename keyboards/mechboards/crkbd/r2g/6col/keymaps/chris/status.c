@@ -25,18 +25,23 @@ static void draw_row(uint8_t row, const char *label, const char *value) {
     labels[row] = label;
     values[row] = value;
 
-    uint16_t y = row * 34;
+    const uint8_t row_height = 34;
+    const uint8_t margin = 5;
+    painter_font_handle_t font = row < 2 ? display_heading : display_body;
+    uint16_t y = row * row_height;
+    uint16_t text_y = y + (row_height - font->line_height) / 2;
     uint8_t hue = layer_state_is(GAME) ? 16 : 125;
-    uint8_t bg = row == 0 ? 160 : 0;
-    qp_rect(surface, 0, y, LCD_WIDTH - 1, y + 33, hue, 255, bg, true);
+    uint8_t bg = row == 0 ? 120 : 0;
+    qp_rect(surface, 0, y, LCD_WIDTH - 1, y + row_height - 1, hue, 255, bg, true);
+
+    // Quantum Painter interpolates in HSV. Match hues to avoid coloured edges.
     if (value) {
-        qp_drawtext_recolor(surface, 3, y + 7, pixelify_18, label, 0, 0, *value ? 255 : 135, 0, 0, 0);
+        qp_drawtext_recolor(surface, margin, text_y, font, label, 0, 0, *value ? 255 : 160, 0, 0, 0);
         if (*value) {
-            qp_drawtext_recolor(surface, LCD_WIDTH - 3 - qp_textwidth(pixelify_18, value), y + 7, pixelify_18, value, 35, 210, 255, 0, 0, 0);
+            qp_drawtext_recolor(surface, LCD_WIDTH - margin - qp_textwidth(font, value), text_y, font, value, 35, 210, 255, 35, 210, 0);
         }
     } else {
-        painter_font_handle_t font = row < 2 ? pixelify_24 : pixelify_18;
-        drawtext_centered_recolor(surface, 0, y + (row < 2 ? 4 : 7), LCD_WIDTH, font, label, 0, 0, 255, hue, 255, bg);
+        drawtext_centered_recolor(surface, 0, text_y, LCD_WIDTH, font, label, hue, 0, 255, hue, bg ? 255 : 0, bg);
     }
 }
 

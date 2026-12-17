@@ -34,7 +34,7 @@ prepare:
 	rm -rf "$(QMK_HOME)/keyboards/mechboards/crkbd/r2g"
 	cp -R vendor/mechboards/keyboards/. "$(QMK_HOME)/keyboards/"
 	mkdir -p "$(QMK_HOME)/keyboards/mechboards/crkbd/r2g/qp_font"
-	cp vendor/pixelify-sans/generated/*.qff.[ch] "$(QMK_HOME)/keyboards/mechboards/crkbd/r2g/qp_font/"
+	cp vendor/jetbrains-mono/generated/*.qff.[ch] "$(QMK_HOME)/keyboards/mechboards/crkbd/r2g/qp_font/"
 
 build: prepare
 	qmk userspace-compile -j $(JOBS) -p
