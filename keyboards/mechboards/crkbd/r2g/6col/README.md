@@ -111,7 +111,7 @@ in the image recorded above; the update below includes it.
 ### Copy and paste combo update
 
 On December 3, 2026, both halves were flashed with the build that adds the
-[copy and paste combos](keymaps/chris/README.md#copy-and-paste-combos) and the
+[copy and paste combos](keymaps/chris/README.md#combos) and the
 SYM double quote. The UF2 has SHA-256
 `54d22cdc6e39a12e084cae58d6cac45533843028f7b7e207cddf68c9e0133d05`.
 Both halves' full flash was saved and verified through `QK_BOOT` before either

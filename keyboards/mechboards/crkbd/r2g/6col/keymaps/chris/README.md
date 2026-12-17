@@ -34,11 +34,10 @@ Press both keys together on BASE. The original keys remain available.
 | C + V | Paste |
 | Comma + Dot | `~/` |
 
-Copy and paste send Command + C/V to macOS and iOS hosts, based on QMK's
-heuristic OS detection. Other hosts receive the Copy and Paste keys
-(`XF86Copy`, `XF86Paste`), which need a host binding where applications do not
-handle them. The user's niri configuration translates them for terminals and
-other applications.
+When QMK detects macOS or iOS, the combos send Command + C and Command + V.
+On other hosts they send Ctrl + Insert to copy and Shift + Insert to paste.
+Some terminals bind Shift + Insert to the primary selection. To paste the
+clipboard there, bind Shift + Insert to the terminal's clipboard paste action.
 
 ## Host keyboard layout
 

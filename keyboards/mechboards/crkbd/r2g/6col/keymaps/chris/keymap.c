@@ -72,8 +72,7 @@ bool process_record_user(uint16_t keycode, keyrecord_t *record) {
         return false;
     }
 
-    // Apple hosts use Cmd+C/V. Elsewhere send the Copy and Paste keys, which
-    // the host maps to each application's own shortcut.
+    // Ctrl+Insert avoids sending Ctrl+C to a running terminal command.
     if (keycode != CLIP_COPY && keycode != CLIP_PASTE) {
         return true;
     }
@@ -81,9 +80,9 @@ bool process_record_user(uint16_t keycode, keyrecord_t *record) {
         os_variant_t os    = detected_host_os();
         bool         apple = os == OS_MACOS || os == OS_IOS;
         if (keycode == CLIP_COPY) {
-            tap_code16(apple ? LGUI(KC_C) : KC_COPY);
+            tap_code16(apple ? LGUI(KC_C) : LCTL(KC_INS));
         } else {
-            tap_code16(apple ? LGUI(KC_V) : KC_PASTE);
+            tap_code16(apple ? LGUI(KC_V) : LSFT(KC_INS));
         }
     }
     return false;
