@@ -50,3 +50,10 @@ The port targets the user's assembly without encoders. Encoder rotation and
 switch inputs are disabled, and `LAYOUT_split_3x6_3` contains only the 42 fitted
 keys. The matrix scanner is `matrix.c`; it retains the Mechboards row-selection
 and settling behavior without reading the encoder switch pin.
+
+The 2026-12-17 display adaptation keeps the board's periodic refresh active
+when the keymap replaces the stock splash screen and user interface. The
+board transfers changed regions to the LCD after the drawing callback and
+applies the panel offsets there. The keymap reuses the board's text centering
+and fonts. Its [status display](../../keyboards/mechboards/crkbd/r2g/6col/keymaps/chris/status.c)
+defines the mode indicators and shortcut legends.

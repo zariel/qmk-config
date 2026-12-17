@@ -17,7 +17,6 @@
 #define WPM_CHART_HEIGHT 70
 
 #define LCD_HEIGHT 240
-#define LCD_WIDTH 135
 #define LCD_SPLASH_DURATION 7000
 
 #ifndef LCD_OFFSET_X
@@ -251,6 +250,7 @@ void rgb_bl_display_init(void) {
 
 uint32_t display_task_callback(uint32_t trigger_time, void *cb_arg) {
     display_task_kb();
+    qp_surface_draw(surface, lcd, LCD_OFFSET_X, LCD_OFFSET_Y, false);
     return 100;
 }
 
@@ -311,12 +311,13 @@ void display_init_kb(void) {
     // Initialise the surface
     lcd = qp_st7789_make_spi_device(LCD_WIDTH, LCD_HEIGHT, VIK_CS, VIK_GPIO1, VIK_GPIO2, 4, 3);
     qp_init(lcd, get_display_rotation());
-    qp_set_viewport_offsets(surface, LCD_OFFSET_X, LCD_OFFSET_Y);
     surface = qp_make_rgb565_surface(LCD_WIDTH, LCD_HEIGHT, surface_buffer);
     qp_init(surface, QP_ROTATION_0);
     // Load fonts
     pixelify_18 = qp_load_font_mem(font_pixelify18);
     pixelify_24 = qp_load_font_mem(font_pixelify24);
+    // A keymap can replace the stock UI and still use the board's refresh task.
+    display_task_token = defer_exec(1, display_task_callback, NULL);
     if (!display_init_user()) {
         return;
     }
@@ -335,8 +336,6 @@ void display_init_kb(void) {
     }
 
     qp_surface_draw(surface, lcd, LCD_OFFSET_X, LCD_OFFSET_Y, false);
-
-    display_task_token = defer_exec(2000, display_task_callback, NULL);
 }
 
 __attribute__((weak)) bool display_task_user(void) {
@@ -410,6 +409,4 @@ void display_task_kb(void) {
             draw_bl_text(false);
         }
     }
-
-    qp_surface_draw(surface, lcd, 52, 40, false);
 }
