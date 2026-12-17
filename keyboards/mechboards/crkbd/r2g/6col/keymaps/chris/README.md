@@ -17,7 +17,7 @@ repository's TOTEM keymap. The Corne retains all 42 keys and its RGB controls.
 | Layer | Access | Contents |
 | --- | --- | --- |
 | BASE | Default | QWERTY, one-shot Ctrl/Shift/GUI, six thumb keys |
-| NAV | Hold the left middle thumb | One-shot modifiers, arrows, navigation, Caps Word, braces and occasional symbols |
+| NAV | Hold the left middle thumb | Left-hand numbers, one-shot modifiers, arrows, navigation, Caps Word, braces and occasional symbols |
 | SYM | Hold the right middle thumb | Numbers, operators, brackets, Shift/equals mod-tap |
 | FN | Hold NAV and SYM together, in either order | F1–F12, RGB, media, brightness, screenshots, bootloader, reset |
 
@@ -28,8 +28,7 @@ Press both keys together on BASE. The original keys remain available.
 | Keys | Action |
 | --- | --- |
 | F + J | One-shot Shift |
-| J + K | One-shot Control |
-| S + D | Tab |
+| D + K | Escape |
 | X + C | Copy |
 | C + V | Paste |
 | Comma + Dot | `~/` |
@@ -85,7 +84,11 @@ changes. Rendering does not compile or flash firmware.
 
 ## Layer behavior
 
-NAV's left home row provides one-shot Control, Alt, GUI, and Shift on A, S, D,
+Hold NAV and press Q W E R T for 1 2 3 4 5 or Z X C V B for 6 7 8 9 0.
+These send the same number-row keys as SYM so the right hand can stay on
+the mouse. Release NAV to use the letters again.
+
+NAV's left home row provides one-shot Alt, Control, GUI, and Shift on A, S, D,
 and F, followed by Caps Word on G. Arrows follow H/J/K/L ordering. The right
 outer thumb falls through to dedicated Backspace. NAV's symbols sit on the
 right hand, opposite the thumb that holds the layer.
