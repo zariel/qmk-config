@@ -21,7 +21,7 @@ instructions.
 - [Backups and restoration](backups/README.md)
 - [Board support provenance](vendor/mechboards/README.md) and [display font](vendor/jetbrains-mono/README.md)
 
-Builds use upstream QMK **0.34.8**, pinned in [`qmk.mk`](qmk.mk), with vendored
+Builds use upstream QMK **0.35.2**, pinned in [`qmk.mk`](qmk.mk), with vendored
 R2G hardware support. This build uses QMK's `QK_BOOT` and per-half Bootmagic
 for software bootloader access, without VIA or Vial. See the
 [firmware status](keyboards/mechboards/crkbd/r2g/6col/README.md#installed-firmware-and-repository-build)
