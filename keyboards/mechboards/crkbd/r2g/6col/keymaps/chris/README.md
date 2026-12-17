@@ -19,7 +19,59 @@ repository's TOTEM keymap. The Corne retains all 42 keys and its RGB controls.
 | BASE | Default | QWERTY, one-shot Ctrl/Shift/GUI, six thumb keys |
 | NAV | Hold the left middle thumb | Left-hand numbers, one-shot modifiers, arrows, navigation, Caps Word, braces and occasional symbols |
 | SYM | Hold the right middle thumb | Numbers, operators, brackets, Shift/equals mod-tap |
-| FN | Hold NAV and SYM together, in either order | F1–F12, RGB, media, brightness, screenshots, bootloader, reset |
+| FN | Hold NAV and SYM in either order | F1–F12, MangoHud, GAME toggle and access to SYSTEM |
+| GAME | Tap G on FN to enter or leave | Ordinary Ctrl, Shift and Alt with combos disabled |
+| NUM | Hold NAV in GAME | NAV digits and navigation with A/S/D/F and Escape on G |
+| SYSTEM | Hold J on FN | RGB settings and [bootloader entry](../../firmware.md#upstream-qmk) |
+
+## Using one-shot modifiers
+
+Hold NAV with the left middle thumb. Tap a modifier, release NAV and
+press the key you want to modify. For example, tap D on NAV, release NAV,
+then press T for Command+T on a Mac or Super+T on Linux.
+
+| NAV key | A | S | D | F | G |
+| --- | --- | --- | --- | --- | --- |
+| Action | Alt/Option | Ctrl | Super/Command | Shift | Caps Word |
+
+To combine modifiers, tap S then D while holding NAV. Release NAV and
+press L for Ctrl+Super+L. To repeat a modified arrow, keep NAV and the
+modifier held while tapping H, J, K or L.
+
+The USB-connected screen shows the modifier positions while NAV is active.
+`next` means the next key will use that modifier, `held` means it's down,
+and `lock` means it stays active until you tap that modifier again. A queued
+modifier expires after five seconds. Five taps lock it. The screen also
+shows when Caps Word is on. The other screen lists shortcuts for the current
+layer. Both show the current mode even while a layer is held.
+
+## Gaming and function keys
+
+Hold both middle thumb keys and tap G. The **GAME** banner stays visible on
+both displays. Enabled RGB lighting turns amber at the configured brightness.
+Repeat the chord to return to **TYPE** and the normal effect. The mode and
+amber lighting are temporary. Powering up starts in TYPE.
+
+Entering GAME clears queued and locked modifiers and Caps Word. The outer
+left Ctrl and Shift keys act as ordinary held modifiers. The left outer
+thumb becomes Left Alt for leaning. The middle thumbs, Space and Enter
+keep their usual functions. All BASE combos are off.
+
+Hold the left middle thumb for NUM. Q W E R T send 1 2 3 4 5 and Z X C V B
+send 6 7 8 9 0. A S D F still send letters and G sends Escape. Release the
+thumb before pressing W to start moving forward. In Ready or Not, keep
+the right hand on the mouse to open the command menu with middle click
+and choose orders with the left hand.
+
+In either mode, FN puts F1–F10 on Q through P and F11/F12 on A/S.
+FN+D sends Left Shift+F9 for MangoHud's FPS limit. FN+F sends Left
+Shift+F10 to cycle presets. Both require the matching MangoHud settings
+on the host.
+
+On SYSTEM, L toggles RGB and K selects the next effect. W/E/R increase
+hue, saturation and brightness. X/C/V decrease them. Use TYPE to see
+the normal effect while adjusting it. Release J or either thumb to leave
+SYSTEM.
 
 ## Combos
 
@@ -63,7 +115,7 @@ the host layout alone does not update an already installed keymap.
 
 ## Layer diagrams
 
-![BASE, NAV, SYM, and FN layers in the Corne's physical key arrangement](layers.svg)
+![The seven Corne layers in physical key order](layers.svg)
 
 `▽` falls through to an active lower layer; `—` disables the key. Small labels
 below a key indicate its hold behavior or a one-shot modifier.
@@ -88,8 +140,7 @@ Hold NAV and press Q W E R T for 1 2 3 4 5 or Z X C V B for 6 7 8 9 0.
 These send the same number-row keys as SYM so the right hand can stay on
 the mouse. Release NAV to use the letters again.
 
-NAV's left home row provides one-shot Alt, Control, GUI, and Shift on A, S, D,
-and F, followed by Caps Word on G. Arrows follow H/J/K/L ordering. The right
+Arrows follow H/J/K/L ordering. The right
 outer thumb falls through to dedicated Backspace. NAV's symbols sit on the
 right hand, opposite the thumb that holds the layer.
 
@@ -97,19 +148,10 @@ SYM keeps the digits, arithmetic and comparison operators, round and square
 brackets, comma, dot, slash and colon together, and the thumbs fall through to
 Space, Enter and Backspace. Addresses, versions, lists and arithmetic can
 therefore be typed without leaving the layer. The left outer
-thumb falls through to one-shot GUI, keeping Command/Super shortcuts available.
-One-shot Shift remains on the outer-left bottom key, and Equal still acts as
-Shift while held.
+thumb and bottom outer-left key retain the current mode's modifiers.
+Equal acts as Shift while held.
 
 FN is active only while both NAV and SYM are held. Releasing either thumb
-returns to the remaining layer; releasing both returns to BASE.
-
-`Mac Shot` sends Command+Shift+4; `Print` sends Print Screen. The media and
-brightness bindings use standard HID consumer controls. Bootloader and reset
-occupy the guarded bottom outer positions. RGB controls use positions available
-on this wired board in place of TOTEM's Bluetooth profile and output controls.
-
-Tap-hold timing remains 200 ms; one-shot modifiers expire after 5 seconds and
-lock after five taps. These values come from the Vial settings. The export's
-175 ms value is its disabled Auto Shift timeout, not the tap-hold term.
+returns to the remaining layer. Releasing both returns to typing or gaming
+according to the selected mode. The tap-hold term is 200 ms.
 

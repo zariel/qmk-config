@@ -1,12 +1,6 @@
 #include QMK_KEYBOARD_H
 #include "keymap_uk.h"
-
-enum layers {
-    BASE,
-    NAV,
-    SYM,
-    FN,
-};
+#include "chris.h"
 
 enum custom_keycodes {
     CLIP_COPY = SAFE_RANGE,
@@ -35,11 +29,24 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
         OSM(MOD_LSFT), KC_Z, KC_X, KC_C,          KC_V,    KC_B,        KC_N,   KC_M,    KC_COMM, KC_DOT, KC_SLSH, KC_ESC,
                                    OSM(MOD_LGUI), MO(NAV), KC_SPC,      KC_ENT, MO(SYM), KC_BSPC
     ),
+    [GAME] = LAYOUT_split_3x6_3(
+        KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS,      KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS,
+        KC_LCTL, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS,      KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS,
+        KC_LSFT, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS,      KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS,
+                                   KC_LALT, KC_TRNS, KC_TRNS,      KC_TRNS, KC_TRNS, KC_TRNS
+    ),
     [NAV] = LAYOUT_split_3x6_3(
         KC_TRNS, KC_1,          KC_2,          KC_3,          KC_4,          KC_5,           UK_CIRC, UK_LCBR, UK_RCBR, UK_PERC, KC_NO,   KC_BSPC,
         KC_TRNS, OSM(MOD_LALT), OSM(MOD_LCTL), OSM(MOD_LGUI), OSM(MOD_LSFT), CW_TOGG,        KC_LEFT, KC_DOWN, KC_UP,   KC_RGHT, KC_GRV,  KC_NO,
         KC_TRNS, KC_6,          KC_7,          KC_8,          KC_9,          KC_0,           KC_HOME, KC_PGDN, KC_PGUP, KC_END,  UK_QUES, KC_DEL,
                                                KC_TRNS,       KC_NO,         KC_TRNS,        KC_TRNS, KC_TRNS, KC_TRNS
+    ),
+    // Keep NAV's digits but let movement keys work between selections.
+    [NUM] = LAYOUT_split_3x6_3(
+        KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS,      KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS,
+        KC_TRNS, KC_A,    KC_S,    KC_D,    KC_F,    KC_ESC,       KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS,
+        KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS,      KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS,
+                                   KC_TRNS, KC_TRNS, KC_TRNS,      KC_TRNS, KC_TRNS, KC_TRNS
     ),
     [SYM] = LAYOUT_split_3x6_3(
         UK_GRV,  KC_1,          KC_2,         KC_3,          KC_4,           KC_5,            KC_6,          KC_7,       KC_8,    KC_9,    KC_0,    UK_HASH,
@@ -48,17 +55,41 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
                                               KC_TRNS,       KC_TRNS,        KC_TRNS,         KC_TRNS,       KC_NO,      KC_TRNS
     ),
     [FN] = LAYOUT_split_3x6_3(
-        RM_TOGG, KC_F1,   KC_F2,   KC_F3,         KC_F4,   KC_F5,        KC_F6,   KC_F7,   KC_F8,   KC_F9,   KC_F10,    KC_NO,
-        RM_NEXT, KC_F11,  KC_F12,  RM_HUEU,       RM_SATU, RM_VALU,      KC_MPRV, KC_VOLD, KC_MPLY, KC_VOLU, KC_MNXT,   KC_NO,
-        QK_BOOT, RM_HUED, RM_SATD, RM_VALD,       KC_NO,   KC_NO,        KC_MUTE, KC_BRID, KC_BRIU, KC_PSCR, LSG(KC_4), QK_RBT,
-                                   OSM(MOD_LGUI), KC_TRNS, KC_SPC,       KC_ENT,  KC_TRNS, KC_BSPC
+        KC_NO, KC_F1,  KC_F2,  KC_F3,       KC_F4,        KC_F5,       KC_F6,   KC_F7,      KC_F8,   KC_F9, KC_F10, KC_NO,
+        KC_NO, KC_F11, KC_F12, LSFT(KC_F9), LSFT(KC_F10), TG(GAME),    KC_NO,   MO(SYSTEM), KC_NO,   KC_NO, KC_NO,  KC_NO,
+        KC_NO, KC_NO,  KC_NO,  KC_NO,       KC_NO,        KC_NO,       KC_NO,   KC_NO,      KC_NO,   KC_NO, KC_NO,  KC_NO,
+                               KC_TRNS,     KC_TRNS,      KC_TRNS,     KC_TRNS, KC_TRNS,    KC_TRNS
+    ),
+    [SYSTEM] = LAYOUT_split_3x6_3(
+        KC_NO, KC_NO, RM_HUEU, RM_SATU, RM_VALU, KC_NO,      KC_NO, KC_NO,   KC_NO,   KC_NO,   KC_NO, KC_NO,
+        KC_NO, KC_NO, KC_NO,   KC_NO,   KC_NO,   KC_NO,      KC_NO, KC_TRNS, RM_NEXT, RM_TOGG, KC_NO, KC_NO,
+        KC_NO, KC_NO, RM_HUED, RM_SATD, RM_VALD, QK_BOOT,    KC_NO, KC_NO,   KC_NO,   KC_NO,   KC_NO, KC_NO,
+                               KC_NO,   KC_TRNS, KC_NO,      KC_NO, KC_TRNS, KC_NO
     ),
 };
 
 layer_state_t layer_state_set_user(layer_state_t state) {
-    return update_tri_layer_state(state, NAV, SYM, FN);
+    if (layer_state_cmp(state, GAME) && !layer_state_is(GAME)) {
+        // A locked one-shot is also registered as a real modifier.
+        del_mods(get_oneshot_locked_mods());
+        clear_oneshot_locked_mods();
+        clear_oneshot_mods();
+        caps_word_off();
+        send_keyboard_report();
+    }
+
+    state = update_tri_layer_state(state, GAME, NAV, NUM);
+    state = update_tri_layer_state(state, NAV, SYM, FN);
+    // Releasing either thumb disarms Boot even if J is still held.
+    if (!layer_state_cmp(state, FN)) {
+        state &= ~((layer_state_t)1 << SYSTEM);
+    }
+    return state;
 }
 
+bool combo_should_trigger(uint16_t combo_index, combo_t *combo, uint16_t keycode, keyrecord_t *record) {
+    return get_highest_layer(layer_state) == BASE;
+}
 
 bool process_record_user(uint16_t keycode, keyrecord_t *record) {
     // UK_TILD rather than SEND_STRING, whose default table assumes a US layout.
@@ -75,12 +106,10 @@ bool process_record_user(uint16_t keycode, keyrecord_t *record) {
         return true;
     }
     if (record->event.pressed) {
-        os_variant_t os    = detected_host_os();
-        bool         apple = os == OS_MACOS || os == OS_IOS;
         if (keycode == CLIP_COPY) {
-            tap_code16(apple ? LGUI(KC_C) : LCTL(KC_INS));
+            tap_code16(apple_host() ? LGUI(KC_C) : LCTL(KC_INS));
         } else {
-            tap_code16(apple ? LGUI(KC_V) : LSFT(KC_INS));
+            tap_code16(apple_host() ? LGUI(KC_V) : LSFT(KC_INS));
         }
     }
     return false;

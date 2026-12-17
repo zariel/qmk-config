@@ -1,3 +1,4 @@
 CAPS_WORD_ENABLE = yes
 COMBO_ENABLE = yes
 OS_DETECTION_ENABLE = yes
+SRC += status.c

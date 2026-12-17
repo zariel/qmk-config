@@ -23,7 +23,10 @@ TIMEOUT = 300
 SETTLE = 5
 ATTEMPTS = 3
 
-ENTER = "hold NAV + SYM and press the bottom outer-left key"
+ENTER = (
+    "hold NAV + SYM. On the TYPE/GAME firmware also hold J, check for SYSTEM, "
+    "then tap B. On the older firmware press the bottom outer-left key instead"
+)
 
 
 def picotool(*args):

@@ -12,11 +12,17 @@ picotool can read or write UF2 images.
 
 ### Upstream QMK
 
-For a routine update with both halves working, hold NAV and SYM together and
-press the bottom outer-left key. The source keymap assigns `QK_BOOT` there.
-This enters the bootloader on the USB-connected half without resetting settings.
-This sequence was verified with USB connected to the left half and the halves
-linked on November 15, 2026, after installing upstream QMK 0.34.8.
+With both halves linked, use the sequence for the firmware **already running
+on the USB-connected half**. Both sequences invoke `QK_BOOT` on that half
+without resetting saved settings.
+
+- **Earlier firmware with WPM and RGB screens** — Hold NAV and SYM and press
+  the bottom outer-left key. This sequence was verified with USB connected to
+  the left half on November 15, 2026. Use it when upgrading from that layout.
+- **Source keymap with TYPE and GAME banners** — Hold NAV and SYM, then
+  hold J. Check that SYSTEM appears and tap B while holding all three keys.
+  Releasing either thumb disarms SYSTEM. This entry sequence still needs
+  verification on hardware.
 
 For entry on a half independently of the split link:
 
@@ -122,8 +128,9 @@ Upstream QMK uses the compiled source keymap; Vial is not enabled.
    then reconnect USB to the computer.
 5. Check typing on both halves, the intended NAV/SYM/FN behavior, one-shot
    modifiers, RGB, and displays as relevant to the change. If bootloader entry
-   changed, exercise `QK_BOOT` from FN and return to application mode. Confirm
-   the intended layout persists across reconnection.
+   changed, exercise `QK_BOOT` from SYSTEM with each half connected to USB
+   in turn and return to application mode. Confirm that both halves restart
+   in TYPE with their saved lighting settings.
 
 Flash verification confirms the written image. It does not establish working
 split communication, key behavior, or a usable recovery path; check those on

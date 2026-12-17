@@ -44,7 +44,7 @@ render: prepare
 	# Preserve language aliases for diagram labels; the firmware build expands them.
 	qmk c2json --no-cpp -kb mechboards/crkbd/r2g/6col -km chris -o .build/render/keymap.json $(CORNE_KEYMAP)/keymap.c
 	qmk info -kb mechboards/crkbd/r2g/6col -f json > .build/render/info.json
-	keymap -c $(CORNE_KEYMAP)/render.yaml parse -q .build/render/keymap.json -l BASE NAV SYM FN -o .build/render/keymap.yaml
+	keymap -c $(CORNE_KEYMAP)/render.yaml parse -q .build/render/keymap.json -l BASE GAME NAV NUM SYM FN SYSTEM -o .build/render/keymap.yaml
 	keymap -c $(CORNE_KEYMAP)/render.yaml draw -j .build/render/info.json -l LAYOUT_split_3x6_3 -o $(CORNE_KEYMAP)/layers.svg .build/render/keymap.yaml
 
 # Backs up both halves before overwriting either; see scripts/flash.py.

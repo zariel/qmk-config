@@ -69,7 +69,7 @@ keymap. That initial UF2 has SHA-256
 `5200b11022856531e5cbf0d912c16a4076d2c00dddc08e156b1512c87c7c298a`.
 Both writes passed verification, and both halves enumerated as QMK keyboards.
 
-The upstream build has no VIA or Vial support. It provides a `QK_BOOT` key on FN and
+The initial upstream build had no VIA or Vial support. It provided a `QK_BOOT` key on FN and
 Bootmagic on Q for the left half and P for the right. Each half's Bootmagic
 entry was exercised independently with the split link disconnected after
 that first installation, followed by another successful firmware readback verification.
@@ -142,6 +142,11 @@ snapshots, UF2 and logs remain local under `backups/2026-12-05-122822/`.
 The source keymap subsequently adds the Comma + Dot `~/` combo and moves pipe,
 backslash and grave on SYM. Those bindings are not present in the image recorded
 above.
+
+The current source also moves `QK_BOOT` to SYSTEM. Use the
+[entry sequence for the running firmware](firmware.md#upstream-qmk)
+when upgrading. The new layout and recovery sequence have not been verified
+on this keyboard.
 
 ## Manufacturer references
 
