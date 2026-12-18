@@ -35,11 +35,13 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
         KC_LSFT, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS,      KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS,
                                    KC_LALT, KC_TRNS, KC_TRNS,      KC_TRNS, KC_TRNS, KC_TRNS
     ),
+    // Keep each layer's own thumb transparent so QMK defers its release
+    // while a NAV one-shot or SYM's equals/Shift key is still undecided.
     [NAV] = LAYOUT_split_3x6_3(
         KC_TRNS, KC_1,          KC_2,          KC_3,          KC_4,          KC_5,           UK_CIRC, UK_LCBR, UK_RCBR, UK_PERC, KC_NO,   KC_BSPC,
         KC_TRNS, OSM(MOD_LALT), OSM(MOD_LCTL), OSM(MOD_LGUI), OSM(MOD_LSFT), CW_TOGG,        KC_LEFT, KC_DOWN, KC_UP,   KC_RGHT, KC_GRV,  KC_NO,
         KC_TRNS, KC_6,          KC_7,          KC_8,          KC_9,          KC_0,           KC_HOME, KC_PGDN, KC_PGUP, KC_END,  UK_QUES, KC_DEL,
-                                               KC_TRNS,       KC_NO,         KC_TRNS,        KC_TRNS, KC_TRNS, KC_TRNS
+                                               KC_TRNS,       KC_TRNS,       KC_TRNS,        KC_TRNS, KC_TRNS, KC_TRNS
     ),
     // Keep NAV's digits but let movement keys work between selections.
     [NUM] = LAYOUT_split_3x6_3(
@@ -52,7 +54,7 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
         UK_GRV,  KC_1,          KC_2,         KC_3,          KC_4,           KC_5,            KC_6,          KC_7,       KC_8,    KC_9,    KC_0,    UK_HASH,
         KC_TRNS, LSFT(KC_COMM), LSFT(KC_DOT), LSFT(KC_SCLN), LSFT_T(KC_EQL), UK_PLUS,         KC_MINS,       LSFT(KC_9), KC_LBRC, UK_PIPE, KC_COMM, UK_DQUO,
         KC_TRNS, LSFT(KC_7),    LSFT(KC_4),   LSFT(KC_1),    LSFT(KC_8),     UK_AT,           LSFT(KC_MINS), LSFT(KC_0), KC_RBRC, KC_DOT,  KC_SLSH, UK_BSLS,
-                                              KC_TRNS,       KC_TRNS,        KC_TRNS,         KC_TRNS,       KC_NO,      KC_TRNS
+                                              KC_TRNS,       KC_TRNS,        KC_TRNS,         KC_TRNS,       KC_TRNS,    KC_TRNS
     ),
     [FN] = LAYOUT_split_3x6_3(
         KC_NO, KC_F1,  KC_F2,  KC_F3,       KC_F4,        KC_F5,       KC_F6,   KC_F7,      KC_F8,   KC_F9, KC_F10, KC_NO,

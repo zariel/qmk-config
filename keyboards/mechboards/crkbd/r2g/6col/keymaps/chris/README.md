@@ -26,9 +26,9 @@ repository's TOTEM keymap. The Corne retains all 42 keys and its RGB controls.
 
 ## Using one-shot modifiers
 
-Hold NAV with the left middle thumb. Tap a modifier, release NAV and
-press the key you want to modify. For example, tap D on NAV, release NAV,
-then press T for Command+T on a Mac or Super+T on Linux.
+For Command+T on a Mac or Super+T on Linux, press NAV with the left middle
+thumb, then tap D. Release NAV and D in either order before pressing T.
+If you keep NAV held, T still sends 5.
 
 | NAV key | A | S | D | F | G |
 | --- | --- | --- | --- | --- | --- |
@@ -156,7 +156,8 @@ brackets, comma, dot, slash and colon together, and the thumbs fall through to
 Space, Enter and Backspace. Addresses, versions, lists and arithmetic can
 therefore be typed without leaving the layer. The left outer
 thumb and bottom outer-left key retain the current mode's modifiers.
-Equal acts as Shift while held.
+Tap F for equals or hold it for Shift. You can release SYM before
+lifting F without typing a stray F.
 
 FN is active only while both NAV and SYM are held. Releasing either thumb
 returns to the remaining layer. Releasing both returns to typing or gaming

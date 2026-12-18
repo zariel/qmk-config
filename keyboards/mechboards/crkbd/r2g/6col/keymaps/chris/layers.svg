@@ -644,9 +644,9 @@ text.label { font-weight: 700; }
 <rect rx="6" ry="6" x="-26" y="-26" width="52" height="52" class="key trans"/>
 <text x="0" y="0" class="key trans tap">▽</text>
 </g>
-<g transform="translate(280, 224)" class="key disabled keypos-37">
-<rect rx="6" ry="6" x="-26" y="-26" width="52" height="52" class="key disabled"/>
-<text x="0" y="0" class="key disabled tap">—</text>
+<g transform="translate(280, 224)" class="key trans keypos-37">
+<rect rx="6" ry="6" x="-26" y="-26" width="52" height="52" class="key trans"/>
+<text x="0" y="0" class="key trans tap">▽</text>
 </g>
 <g transform="translate(336, 238)" class="key trans keypos-38">
 <rect rx="6" ry="6" x="-26" y="-26" width="52" height="52" class="key trans"/>
@@ -1003,9 +1003,9 @@ text.label { font-weight: 700; }
 <rect rx="6" ry="6" x="-26" y="-26" width="52" height="52" class="key trans"/>
 <text x="0" y="0" class="key trans tap">▽</text>
 </g>
-<g transform="translate(504, 224)" class="key disabled keypos-40">
-<rect rx="6" ry="6" x="-26" y="-26" width="52" height="52" class="key disabled"/>
-<text x="0" y="0" class="key disabled tap">—</text>
+<g transform="translate(504, 224)" class="key trans keypos-40">
+<rect rx="6" ry="6" x="-26" y="-26" width="52" height="52" class="key trans"/>
+<text x="0" y="0" class="key trans tap">▽</text>
 </g>
 <g transform="translate(560, 210)" class="key trans keypos-41">
 <rect rx="6" ry="6" x="-26" y="-26" width="52" height="52" class="key trans"/>
