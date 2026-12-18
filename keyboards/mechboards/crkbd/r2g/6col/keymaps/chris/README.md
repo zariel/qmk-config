@@ -19,7 +19,7 @@ repository's TOTEM keymap. The Corne retains all 42 keys and its RGB controls.
 | BASE | Default | QWERTY, one-shot Ctrl/Shift/GUI, six thumb keys |
 | NAV | Hold the left middle thumb | Left-hand numbers, one-shot modifiers, arrows, navigation, Caps Word, braces and occasional symbols |
 | SYM | Hold the right middle thumb | Numbers, operators, brackets, Shift/equals mod-tap |
-| FN | Hold NAV and SYM in either order | F1–F12, MangoHud, GAME toggle and access to SYSTEM |
+| FN | Hold NAV and SYM in either order | F1–F12, screenshots, MangoHud, GAME toggle and access to SYSTEM |
 | GAME | Tap G on FN to enter or leave | Ordinary Ctrl, Shift and Alt with combos disabled |
 | NUM | Hold NAV in GAME | NAV digits and navigation with A/S/D/F and Escape on G |
 | SYSTEM | Hold J on FN | RGB settings and [bootloader entry](../../firmware.md#upstream-qmk) |
@@ -67,6 +67,13 @@ In either mode, FN puts F1–F10 on Q through P and F11/F12 on A/S.
 FN+D sends Left Shift+F9 for MangoHud's FPS limit. FN+F sends Left
 Shift+F10 to cycle presets. Both require the matching MangoHud settings
 on the host.
+
+For screenshots, hold both middle thumbs and tap one of the following keys.
+You can release the thumbs before selecting the region.
+
+- **Period** sends Print Screen, which opens the screenshot picker in niri.
+- **Slash** sends Control+Shift+Command+4 on the Mac. Drag to select a
+  region and macOS copies it to the clipboard.
 
 On SYSTEM, L toggles RGB and K selects the next effect. W/E/R increase
 hue, saturation and brightness. X/C/V decrease them. Use TYPE to see

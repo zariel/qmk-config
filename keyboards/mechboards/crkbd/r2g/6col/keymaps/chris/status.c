@@ -63,7 +63,7 @@ bool display_task_user(void) {
         [NAV]    = {"Tap for next", "G  Caps Word", "H J K L  Move", "Q-T  12345", "Z-B  67890"},
         [NUM]    = {"Q-T  12345", "Z-B  67890", "G  Escape", "A S D F  Play", "FN+G  Exit"},
         [SYM]    = {"F  = / Shift", "G  +", "H  -", "N  _", "L  Pipe"},
-        [FN]     = {"G  Game", "D  FPS limit", "F  Preset", "A S  F11 F12", "Hold J  Sys"},
+        [FN]     = {"G  Game", "D F  MangoHud", "A S  F11 F12", ". niri  / Mac", "Hold J  Sys"},
         [SYSTEM] = {"B  Boot", "L  RGB", "K  Effect", "W E R  +", "X C V  -"},
     };
 

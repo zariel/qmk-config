@@ -52,6 +52,8 @@ parse_config:
     LSFT(KC_MINS): '_'
     LSFT(KC_F9): {t: Limit, h: Shift+F9}
     LSFT(KC_F10): {t: Preset, h: Shift+F10}
+    KC_PSCR: {t: PrtSc, h: niri}
+    LCSG(KC_4): {t: Capture, h: Mac clip}
     KC_NO: {t: '—', type: disabled}
     QK_BOOT: {t: Boot, type: boot}
   qmk_keycode_map:
